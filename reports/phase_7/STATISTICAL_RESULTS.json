@@ -1,0 +1,63 @@
+{
+  "method_note": "Non-parametric tests; delivery delays are associated with lower customer satisfaction (NOT proven causation).",
+  "primary_order_weighted": {
+    "subset": "all_eligible_reviewed_delivered_orders",
+    "n_total_orders": 95824,
+    "n_ontime": 89443,
+    "n_late": 6381,
+    "ontime_mean": 4.2906,
+    "ontime_median": 5.0,
+    "late_mean": 2.2718,
+    "late_median": 1.0,
+    "mean_diff_ontime_minus_late": 2.0188,
+    "bootstrap_95ci_mean_diff": [
+      1.9787,
+      2.0554
+    ],
+    "spearman_rho_delay_vs_score": -0.1762,
+    "spearman_p_value": 0.0,
+    "mann_whitney_u": 467426830.5,
+    "mann_whitney_p_value": 0.0,
+    "rank_biserial_effect_size_r": 0.638
+  },
+  "sensitivity_no_shared_or_multi_reviews": {
+    "subset": "excluding_shared_and_multi_reviews",
+    "n_total_orders": 94430,
+    "n_ontime": 88143,
+    "n_late": 6287,
+    "ontime_mean": 4.2948,
+    "ontime_median": 5.0,
+    "late_mean": 2.2725,
+    "late_median": 1.0,
+    "mean_diff_ontime_minus_late": 2.0223,
+    "bootstrap_95ci_mean_diff": [
+      1.9834,
+      2.0608
+    ],
+    "spearman_rho_delay_vs_score": -0.1769,
+    "spearman_p_value": 0.0,
+    "mann_whitney_u": 454124344.0,
+    "mann_whitney_p_value": 0.0,
+    "rank_biserial_effect_size_r": 0.639
+  },
+  "sensitivity_one_order_per_customer": {
+    "subset": "one_order_per_customer_unique_id",
+    "n_total_orders": 92747,
+    "n_ontime": 86531,
+    "n_late": 6216,
+    "ontime_mean": 4.2886,
+    "ontime_median": 5.0,
+    "late_mean": 2.2687,
+    "late_median": 1.0,
+    "mean_diff_ontime_minus_late": 2.0198,
+    "bootstrap_95ci_mean_diff": [
+      1.9754,
+      2.0575
+    ],
+    "spearman_rho_delay_vs_score": -0.1768,
+    "spearman_p_value": 0.0,
+    "mann_whitney_u": 440564802.5,
+    "mann_whitney_p_value": 0.0,
+    "rank_biserial_effect_size_r": 0.6382
+  }
+}

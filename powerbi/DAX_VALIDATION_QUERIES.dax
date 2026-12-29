@@ -1,0 +1,167 @@
+// ============================================================================
+// CommerceIQ — Power BI DAX Query View Validation Suite
+// Covers ALL 35 rows in reports/phase_8/SQL_DAX_RECONCILIATION.csv plus
+// Monthly Growth, Rolling 3M, Cumulative GMV, Category & Seller checks.
+// Run each EVALUATE block individually (or all together) in DAX Query View.
+// ============================================================================
+
+// 1. UNFILTERED EXECUTIVE KPI & FINANCIAL RECONCILIATION (Cases #1-#13)
+EVALUATE
+ROW(
+    "Total Orders (exp 99441)",                          [Total Orders],
+    "Delivered Orders (exp 96478)",                      [Delivered Orders],
+    "Canceled Orders (exp 625)",                         [Canceled Orders],
+    "Unavailable Orders (exp 609)",                      [Unavailable Orders],
+    "Total Unique Customers (exp 96096)",                [Total Unique Customers],
+    "Delivered Unique Customers (exp 93358)",            [Delivered Unique Customers],
+    "Delivered Merchandise GMV (exp 13221498.11)",       [Merchandise GMV],
+    "Delivered Freight Value (exp 2198275.64)",          [Freight Value (Delivered)],
+    "Delivered Gross Order Value (exp 15419773.75)",     [Gross Order Value (Delivered)],
+    "Delivered Recorded Payments (exp 15422461.77)",     [Recorded Payment Value (Delivered)],
+    "Recorded Payments All (exp 16008872.12)",           [Recorded Payment Value (All Statuses)],
+    "Delivered AOV excl freight (exp 137.04)",           ROUND([Average Order Value (AOV)], 2),
+    "Order Completion Rate (exp 0.9702)",                ROUND([Order Completion Rate], 4),
+    "Cancellation Rate (exp 0.0063)",                    ROUND([Cancellation Rate], 4),
+    "Unavailable Rate (exp 0.0061)",                     ROUND([Unavailable Order Rate], 4)
+)
+
+// 2. CUSTOMER & REPEAT PURCHASE SNAPSHOT VALIDATION (Cases #12-#13 + #31-#32)
+EVALUATE
+ROW(
+    "Delivered Customers Snapshot (exp 93358)",          [Delivered Customers (Snapshot)],
+    "Repeat Order-ID Snapshot (exp 2801)",               [Delivered Repeat Customers (Snapshot)],
+    "Repeat Purchase Rate (exp 0.0300)",                 ROUND([Repeat Purchase Rate (Order-ID)], 4),
+    "Repeat Distinct-Day Snapshot (exp 2015)",           [Delivered Repeat Customers (Distinct Day Snapshot)],
+    "Segment GMV Snapshot (exp 13221498.11)",            [Customer Segment GMV (Snapshot)],
+    "Observed Avg Spend (exp 141.62)",                   ROUND([Observed Avg Customer Spend], 2),
+    "Repeat High-Spend Count (exp 952)",                 CALCULATE([Delivered Customers (Snapshot)], 'DimCustomer'[customer_segment_snapshot] = "Repeat High-Spend"),
+    "Repeat High-Spend GMV (exp 476596.76)",             CALCULATE([Customer Segment GMV (Snapshot)], 'DimCustomer'[customer_segment_snapshot] = "Repeat High-Spend")
+)
+
+// 3. DELIVERY SLA & REVIEW VALIDATION (Cases #14-#19)
+EVALUATE
+ROW(
+    "SLA-Eligible Orders (exp 96470)",                   [SLA-Eligible Orders],
+    "On-Time Deliveries (exp 89936)",                    [On-Time Deliveries],
+    "Late Deliveries (exp 6534)",                        [Late Deliveries],
+    "On-Time Rate (exp 0.9323)",                         ROUND([On-Time Delivery Rate], 4),
+    "Late Rate (exp 0.0677)",                            ROUND([Late Delivery Rate], 4),
+    "Avg Delivery Days (exp 12.56)",                     ROUND([Average Delivery Duration (Days)], 2),
+    "Reviewed Delivered Orders (exp 95832)",             [Reviewed Orders (Delivered)],
+    "Review Coverage Delivered (exp 0.9933)",            ROUND([Review Coverage (Delivered)], 4),
+    "Avg Review Record Grain (exp 4.086)",               ROUND([Avg Review Score (Record Grain)], 3),
+    "Avg Review Order-Weighted (exp 4.087)",             ROUND([Avg Review Score (Order-Weighted)], 3),
+    "Avg Review On-Time Deliv (exp 4.2906)",             ROUND([Avg Review Score (On-Time Delivered)], 4),
+    "Avg Review Late Deliv (exp 2.2718)",                ROUND([Avg Review Score (Late Delivered)], 4)
+)
+
+// 4. MONTHLY GROWTH, ROLLING 3M & CUMULATIVE GMV (Complete Window 2017-02..2018-08)
+// Benchmarks:
+//   2017-02: GMV=234223.40 | Prev=BLANK  | Roll3=234223.40 | Cum=234223.40
+//   2017-03: GMV=359198.85 | Prev=234223.40 | MoM=0.5336 | Roll3=296711.12 | Cum=593422.25
+//   2018-02: GMV=826437.13 | Prev=924645.00 | PY=234223.40 | YoY=2.5284 | Roll3=825705.11
+//   2018-05: GMV=977544.69 | Prev=973534.09 | PY=489338.25 | YoY=0.9977 | Roll3=968145.01
+//   2018-08: GMV=838576.64 | Cum=13069228.77
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimDate'[year_month],
+    FILTER(
+        ALL('DimDate'[is_complete_reporting_month]),
+        'DimDate'[is_complete_reporting_month] = TRUE()
+    ),
+    "GMV",            ROUND([Merchandise GMV], 2),
+    "Prev Month GMV", ROUND([Previous Month GMV], 2),
+    "MoM %",          ROUND([MoM Growth %], 4),
+    "PY YoY GMV",     ROUND([Previous Year GMV (YoY Comparable)], 2),
+    "YoY %",          ROUND([YoY Growth %], 4),
+    "Rolling 3M GMV", ROUND([Rolling 3M GMV], 2),
+    "Cumulative GMV", ROUND([Cumulative GMV], 2)
+)
+ORDER BY 'DimDate'[year_month]
+
+// 5. FILTERED SCENARIO: MONTH = 2018-05 (Cases #20-#24)
+EVALUATE
+CALCULATETABLE(
+    ROW(
+        "2018-05 Total Orders (exp 6873)",               [Total Orders],
+        "2018-05 Delivered Orders (exp 6749)",           [Delivered Orders],
+        "2018-05 Delivered GMV (exp 977544.69)",         ROUND([Merchandise GMV], 2),
+        "2018-05 AOV (exp 144.84)",                      ROUND([Average Order Value (AOV)], 2),
+        "2018-05 Late Deliveries (exp 443)",             [Late Deliveries],
+        "2018-05 Completion Rate w/ Status Check",       ROUND([Order Completion Rate], 4)
+    ),
+    'DimDate'[year_month] = "2018-05"
+)
+
+// 6. FILTERED SCENARIO: CATEGORY = health_beauty (Cases #25-#27)
+EVALUATE
+CALCULATETABLE(
+    ROW(
+        "health_beauty GMV (exp 1233131.72)",            ROUND([Merchandise GMV], 2),
+        "health_beauty Orders Items (exp 8647)",         [Delivered Orders (From Items)],
+        "health_beauty Share (exp 0.0933)",              ROUND([Category GMV Share %], 4),
+        "health_beauty Rank (exp 1)",                    [Category GMV Rank],
+        "health_beauty Products Sold (exp 2397)",        [Products Sold (Delivered)],
+        "health_beauty Categories Active (exp 1)",       [Categories Active (Delivered)]
+    ),
+    'DimProduct'[category_english] = "health_beauty"
+)
+
+// 7. FILTERED SCENARIO: STATE = SP (Cases #28-#30)
+EVALUATE
+CALCULATETABLE(
+    ROW(
+        "SP Delivered Orders (exp 40501)",               [Delivered Orders],
+        "SP Delivered GMV (exp 5067633.16)",             ROUND([Merchandise GMV], 2),
+        "SP Late Delivery Rate (exp 0.0449)",            ROUND([Late Delivery Rate], 4),
+        "SP AOV (exp 125.12)",                           ROUND([Average Order Value (AOV)], 2)
+    ),
+    'DimOrderGeo'[order_state] = "SP"
+)
+
+// 8. FILTERED SCENARIO: SELLER = 4869f7a5dfa277a7dca6462dcf3b52b2 (Cases #33-#35)
+EVALUATE
+CALCULATETABLE(
+    ROW(
+        "Seller GMV (exp 226987.93)",                    ROUND([Merchandise GMV], 2),
+        "Seller Delivered Orders Items (exp 1124)",      [Delivered Orders (From Items)],
+        "Seller GMV Share (exp 0.017168)",               ROUND([Seller GMV Share %], 6)
+    ),
+    'DimSeller'[seller_id] = "4869f7a5dfa277a7dca6462dcf3b52b2"
+)
+
+// 9. STATUS CROSS-FILTER IMMUNITY TEST (Completion Rate MUST stay 0.9702, NOT 1.0000!)
+EVALUATE
+CALCULATETABLE(
+    ROW(
+        "Completion Rate filtered to delivered (exp 0.9702)",  ROUND([Order Completion Rate], 4),
+        "Cancellation Rate filtered to delivered (exp 0.0063)", ROUND([Cancellation Rate], 4),
+        "Unavailable Rate filtered to delivered (exp 0.0061)",  ROUND([Unavailable Order Rate], 4)
+    ),
+    'DimOrderStatus'[order_status] = "delivered"
+)
+
+// 10. PRODUCT & SELLER GLOBAL COUNTS CHECK
+EVALUATE
+ROW(
+    "Categories Active Delivered (exp 74)",              [Categories Active (Delivered)],
+    "Products Sold Delivered (exp 32216)",               [Products Sold (Delivered)],
+    "Active Sellers Delivered (exp 2970)",               [Active Sellers (Delivered)],
+    "Freight-to-GMV % (exp 0.1663)",                     ROUND([Freight-to-GMV %], 4)
+)
+
+// 11. CATEGORY PARETO CUMULATIVE GMV % VALIDATION (51st Measure)
+// Benchmarks: health_beauty (#1) = 9.33% | top 18 categories reach ~80% | 74th = 100.00%
+EVALUATE
+TOPN(
+    20,
+    SUMMARIZECOLUMNS(
+        'DimProduct'[category_english],
+        "Rank",                 [Category GMV Rank],
+        "GMV (BRL)",            ROUND([Merchandise GMV], 2),
+        "Category Share %",     ROUND([Category GMV Share %], 4),
+        "Cumulative GMV %",     ROUND([Category Cumulative GMV %], 4)
+    ),
+    [GMV (BRL)], DESC
+)
+ORDER BY [Rank] ASC

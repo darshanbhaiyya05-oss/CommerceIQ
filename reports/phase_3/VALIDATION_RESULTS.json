@@ -1,0 +1,305 @@
+{
+  "overall_passed": true,
+  "tests_total": 47,
+  "tests_passed": 47,
+  "tests_failed": 0,
+  "financial_reconciliation_brl": {
+    "all_orders_merch_raw": "13591643.70",
+    "all_orders_merch_staged": "13591643.70",
+    "all_orders_freight_raw": "2251909.54",
+    "all_orders_freight_staged": "2251909.54",
+    "all_orders_payment_raw": "16008872.12",
+    "all_orders_payment_staged": "16008872.12",
+    "delivered_gmv_raw": "13221498.11",
+    "delivered_gmv_staged": "13221498.11",
+    "delivered_freight_raw": "2198275.64",
+    "delivered_freight_staged": "2198275.64",
+    "delivered_gross_staged": "15419773.75",
+    "delivered_payment_raw": "15422461.77",
+    "delivered_payment_staged": "15422461.77"
+  },
+  "tests": [
+    {
+      "category": "data_integrity",
+      "test": "raw_files_sha256_unchanged",
+      "passed": true,
+      "detail": "9/9 raw files match baseline SHA-256"
+    },
+    {
+      "category": "data_integrity",
+      "test": "row_count_preserved_orders",
+      "passed": true,
+      "detail": "raw=99441, staged=99441"
+    },
+    {
+      "category": "data_integrity",
+      "test": "row_count_preserved_customers",
+      "passed": true,
+      "detail": "raw=99441, staged=99441"
+    },
+    {
+      "category": "data_integrity",
+      "test": "row_count_preserved_order_items",
+      "passed": true,
+      "detail": "raw=112650, staged=112650"
+    },
+    {
+      "category": "data_integrity",
+      "test": "row_count_preserved_payments",
+      "passed": true,
+      "detail": "raw=103886, staged=103886"
+    },
+    {
+      "category": "data_integrity",
+      "test": "row_count_preserved_reviews",
+      "passed": true,
+      "detail": "raw=99224, staged=99224"
+    },
+    {
+      "category": "data_integrity",
+      "test": "row_count_preserved_products",
+      "passed": true,
+      "detail": "raw=32951, staged=32951"
+    },
+    {
+      "category": "data_integrity",
+      "test": "row_count_preserved_sellers",
+      "passed": true,
+      "detail": "raw=3095, staged=3095"
+    },
+    {
+      "category": "data_integrity",
+      "test": "geolocation_exact_dedup_reconciled",
+      "passed": true,
+      "detail": "raw=1000163, removed_exact_dupes=261831, staged=738332"
+    },
+    {
+      "category": "data_integrity",
+      "test": "translation_row_count_reconciled",
+      "passed": true,
+      "detail": "official=71, expected=74, staged=74"
+    },
+    {
+      "category": "identifier_quality",
+      "test": "pk_unique_orders",
+      "passed": true,
+      "detail": "key=['order_id'], duplicate_rows=0, null_rows=0"
+    },
+    {
+      "category": "identifier_quality",
+      "test": "pk_unique_customers",
+      "passed": true,
+      "detail": "key=['customer_id'], duplicate_rows=0, null_rows=0"
+    },
+    {
+      "category": "identifier_quality",
+      "test": "pk_unique_order_items",
+      "passed": true,
+      "detail": "key=['order_id', 'order_item_id'], duplicate_rows=0, null_rows=0"
+    },
+    {
+      "category": "identifier_quality",
+      "test": "pk_unique_payments",
+      "passed": true,
+      "detail": "key=['order_id', 'payment_sequential'], duplicate_rows=0, null_rows=0"
+    },
+    {
+      "category": "identifier_quality",
+      "test": "pk_unique_reviews",
+      "passed": true,
+      "detail": "key=['review_id', 'order_id'], duplicate_rows=0, null_rows=0"
+    },
+    {
+      "category": "identifier_quality",
+      "test": "pk_unique_products",
+      "passed": true,
+      "detail": "key=['product_id'], duplicate_rows=0, null_rows=0"
+    },
+    {
+      "category": "identifier_quality",
+      "test": "pk_unique_sellers",
+      "passed": true,
+      "detail": "key=['seller_id'], duplicate_rows=0, null_rows=0"
+    },
+    {
+      "category": "identifier_quality",
+      "test": "pk_unique_translation",
+      "passed": true,
+      "detail": "key=['product_category_name'], duplicate_rows=0, null_rows=0"
+    },
+    {
+      "category": "identifier_quality",
+      "test": "pk_unique_geography_lookup",
+      "passed": true,
+      "detail": "key=['zip_code_prefix'], duplicate_rows=0, null_rows=0"
+    },
+    {
+      "category": "identifier_quality",
+      "test": "customer_unique_id_lt_customer_id",
+      "passed": true,
+      "detail": "customer_unique_id=96096, customer_id=99441"
+    },
+    {
+      "category": "identifier_quality",
+      "test": "zip_5char_zero_padded_customers",
+      "passed": true,
+      "detail": "all_5_digit_strings=True, leading_zero_rows=23995"
+    },
+    {
+      "category": "identifier_quality",
+      "test": "zip_5char_zero_padded_sellers",
+      "passed": true,
+      "detail": "all_5_digit_strings=True, leading_zero_rows=1027"
+    },
+    {
+      "category": "identifier_quality",
+      "test": "zip_5char_zero_padded_geolocation",
+      "passed": true,
+      "detail": "all_5_digit_strings=True, leading_zero_rows=158832"
+    },
+    {
+      "category": "identifier_quality",
+      "test": "zip_5char_zero_padded_geography_lookup",
+      "passed": true,
+      "detail": "all_5_digit_strings=True, leading_zero_rows=4363"
+    },
+    {
+      "category": "financial_integrity",
+      "test": "all_orders_merch_exact_cents",
+      "passed": true,
+      "detail": "raw=R$13591643.70, staged=R$13591643.70, diff_cents=0"
+    },
+    {
+      "category": "financial_integrity",
+      "test": "all_orders_freight_exact_cents",
+      "passed": true,
+      "detail": "raw=R$2251909.54, staged=R$2251909.54, diff_cents=0"
+    },
+    {
+      "category": "financial_integrity",
+      "test": "all_orders_payment_exact_cents",
+      "passed": true,
+      "detail": "raw=R$16008872.12, staged=R$16008872.12, diff_cents=0"
+    },
+    {
+      "category": "financial_integrity",
+      "test": "delivered_gmv_matches_raw_and_benchmark",
+      "passed": true,
+      "detail": "raw=R$13221498.11, staged=R$13221498.11, benchmark=R$13221498.11"
+    },
+    {
+      "category": "financial_integrity",
+      "test": "delivered_freight_matches_raw_and_benchmark",
+      "passed": true,
+      "detail": "raw=R$2198275.64, staged=R$2198275.64, benchmark=R$2198275.64"
+    },
+    {
+      "category": "financial_integrity",
+      "test": "delivered_gross_matches_benchmark",
+      "passed": true,
+      "detail": "staged=R$15419773.75, benchmark=R$15419773.75"
+    },
+    {
+      "category": "financial_integrity",
+      "test": "delivered_payments_match_raw_exact_cents",
+      "passed": true,
+      "detail": "raw=R$15422461.77, staged=R$15422461.77"
+    },
+    {
+      "category": "relationship_integrity",
+      "test": "fk_orders_customers",
+      "passed": true,
+      "detail": "orphan_keys=0"
+    },
+    {
+      "category": "relationship_integrity",
+      "test": "fk_items_orders",
+      "passed": true,
+      "detail": "orphan_keys=0"
+    },
+    {
+      "category": "relationship_integrity",
+      "test": "fk_items_products",
+      "passed": true,
+      "detail": "orphan_keys=0"
+    },
+    {
+      "category": "relationship_integrity",
+      "test": "fk_items_sellers",
+      "passed": true,
+      "detail": "orphan_keys=0"
+    },
+    {
+      "category": "relationship_integrity",
+      "test": "fk_payments_orders",
+      "passed": true,
+      "detail": "orphan_keys=0"
+    },
+    {
+      "category": "relationship_integrity",
+      "test": "fk_reviews_orders",
+      "passed": true,
+      "detail": "orphan_keys=0"
+    },
+    {
+      "category": "relationship_integrity",
+      "test": "fk_products_translation",
+      "passed": true,
+      "detail": "orphan_keys=0"
+    },
+    {
+      "category": "relationship_integrity",
+      "test": "fk_customers_geo_lookup",
+      "passed": true,
+      "detail": "orphan_keys=0"
+    },
+    {
+      "category": "relationship_integrity",
+      "test": "fk_sellers_geo_lookup",
+      "passed": true,
+      "detail": "orphan_keys=0"
+    },
+    {
+      "category": "relationship_integrity",
+      "test": "valid_unmatched_orders_preserved",
+      "passed": true,
+      "detail": "no_items=775, no_payments=1, no_reviews=768"
+    },
+    {
+      "category": "relationship_integrity",
+      "test": "dimension_joins_zero_fanout",
+      "passed": true,
+      "detail": "rows=112650/112650, diff_cents=0"
+    },
+    {
+      "category": "derived_fields",
+      "test": "ineligible_orders_have_null_sla",
+      "passed": true,
+      "detail": "ineligible_orders=2971, all_null_is_late_delivery=True"
+    },
+    {
+      "category": "derived_fields",
+      "test": "date_only_sla_logic_verified",
+      "passed": true,
+      "detail": "stored_late=6534, recomputed_late=6534, eligible=96470"
+    },
+    {
+      "category": "derived_fields",
+      "test": "complete_month_flag_verified",
+      "passed": true,
+      "detail": "complete_month_orders=98292, incomplete_orders=1149"
+    },
+    {
+      "category": "derived_fields",
+      "test": "yoy_comparable_flag_verified",
+      "passed": true,
+      "detail": "yoy_comparable_orders=68890"
+    },
+    {
+      "category": "derived_fields",
+      "test": "products_all_have_english_label",
+      "passed": true,
+      "detail": "null_english_labels=0"
+    }
+  ]
+}

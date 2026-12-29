@@ -1,0 +1,75 @@
+# Raw datasets & downloaded archives (immutable source layer — do not commit)
+data/raw/
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Processed / intermediate data (future phases)
+data/processed/
+data/staging/
+*.parquet
+
+# Credentials, secrets & environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+kaggle.json
+.kaggle/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE & editor local settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & temporary files
+*.log
+*.tmp
+temp/
+tmp/
+
+# PostgreSQL local data directories & dumps
+pgdata/
+postgres_data/
+*.dump
+*.backup
+
+# Power BI temporary, cache & local auth artifacts
+*.pbit.tmp
+*.abf
+*.cache
+.pbi/cache.abf
+.pbi/localSettings.json
+LocalSettings/
+~$*.xlsx
+~$*.docx
+
+# Binary Power BI report excluded from initial public repository
+# (33+ MiB embedded Olist CC BY-NC-SA 4.0 VertiPaq snapshot; share via GitHub Release or PBIP)
+powerbi/*.pbix

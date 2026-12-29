@@ -1,0 +1,10 @@
+source_table,target_table,join_key,expected_cardinality,observed_cardinality,source_null_keys,target_null_keys,orphan_keys_in_source,unmatched_keys_in_target,source_max_duplicity,target_max_duplicity
+orders,customers,customer_id,1 : 1,1 : 1,0,0,0,0,1,1
+order_items,orders,order_id,N : 1,N : 1,0,0,0,775,21,1
+payments,orders,order_id,N : 1,N : 1,0,0,0,1,29,1
+reviews,orders,order_id,N : 1,N : 1,0,0,0,768,3,1
+order_items,products,product_id,N : 1,N : 1,0,0,0,0,527,1
+order_items,sellers,seller_id,N : 1,N : 1,0,0,0,0,2033,1
+products,translation,product_category_name,N : 1,N : 1,610,0,2,0,3029,1
+customers,geolocation,customer_zip_code_prefix -> geolocation_zip_code_prefix,N : M (raw),N : M,0,0,157,4178,142,1146
+sellers,geolocation,seller_zip_code_prefix -> geolocation_zip_code_prefix,N : M (raw),N : M,0,0,7,16776,49,1146

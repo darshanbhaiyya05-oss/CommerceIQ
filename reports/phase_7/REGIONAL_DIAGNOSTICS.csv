@@ -1,0 +1,6 @@
+macro_region,total_orders,delivered_orders,delivered_gmv_brl,delivered_freight_brl,freight_to_gmv_pct,cancellation_rate_pct,unavailable_rate_pct,late_delivery_rate_pct,avg_delivery_days,seller_count,delivered_orders_per_local_seller,gmv_2017_yoy_brl,gmv_2018_yoy_brl,gmv_yoy_growth_pct
+Southeast,68266,66200,8648409.57,1313244.75,15.18,0.71,0.65,6.12,10.75,2287,28.9,1828992.66,4166946.82,127.83
+South,14148,13814,1901973.11,336336.26,17.68,0.47,0.58,5.90,14.03,668,20.7,428097.55,906323.55,111.71
+Northeast,9394,9044,1497083.78,325459.54,21.74,0.43,0.52,12.72,20.01,56,161.5,344624.31,686932.06,99.33
+Central-West,5782,5624,846956.70,148970.97,17.59,0.42,0.50,6.53,15.02,79,71.2,190334.57,396475.70,108.30
+North,1851,1796,327074.95,74264.12,22.71,0.49,0.43,8.57,22.59,5,359.2,89608.68,136801.99,52.67

@@ -1,0 +1,569 @@
+createOrReplace
+
+	ref table _Measures
+
+		/// Distinct count of orders across all 8 statuses in the current filter context.
+		measure 'Total Orders' = DISTINCTCOUNT('FactOrders'[order_id])
+			formatString: #,##0
+			displayFolder: 01 Executive
+
+		/// Distinct count of delivered orders. Ignores DimOrderStatus filters so KPI cards remain accurate under status cross-filtering. Do NOT use on a status breakdown chart.
+		measure 'Delivered Orders' = ```
+				CALCULATE(
+				    [Total Orders],
+				    REMOVEFILTERS('DimOrderStatus'),
+				    'DimOrderStatus'[order_status] = "delivered"
+				)
+				```
+			formatString: #,##0
+			displayFolder: 01 Executive
+
+		/// Distinct count of canceled orders (kept strictly separate from unavailable).
+		measure 'Canceled Orders' = ```
+				CALCULATE(
+				    [Total Orders],
+				    REMOVEFILTERS('DimOrderStatus'),
+				    'DimOrderStatus'[order_status] = "canceled"
+				)
+				```
+			formatString: #,##0
+			displayFolder: 01 Executive
+
+		/// Distinct count of unavailable orders (kept strictly separate from canceled).
+		measure 'Unavailable Orders' = ```
+				CALCULATE(
+				    [Total Orders],
+				    REMOVEFILTERS('DimOrderStatus'),
+				    'DimOrderStatus'[order_status] = "unavailable"
+				)
+				```
+			formatString: #,##0
+			displayFolder: 01 Executive
+
+		/// Distinct count of persistent customers (customer_unique_id) across all statuses.
+		measure 'Total Unique Customers' = DISTINCTCOUNT('FactOrders'[customer_unique_id])
+			formatString: #,##0
+			displayFolder: 01 Executive
+
+		/// Distinct count of persistent customers with at least one delivered order.
+		measure 'Delivered Unique Customers' = ```
+				CALCULATE(
+				    DISTINCTCOUNT('FactOrders'[customer_unique_id]),
+				    REMOVEFILTERS('DimOrderStatus'),
+				    'DimOrderStatus'[order_status] = "delivered"
+				)
+				```
+			formatString: #,##0
+			displayFolder: 01 Executive
+
+		/// Primary top-line KPI: sum of item prices (BRL, excl. freight) for delivered orders. Not net revenue or profit.
+		measure 'Merchandise GMV' = ```
+				CALCULATE(
+				    SUM('FactOrderItems'[price]),
+				    REMOVEFILTERS('DimOrderStatus'),
+				    'DimOrderStatus'[order_status] = "delivered"
+				)
+				```
+			formatString: "R$ "#,##0.00;-"R$ "#,##0.00;"R$ "0.00
+			displayFolder: 01 Executive
+
+		/// Sum of shipping freight charges billed to buyers (BRL) for delivered orders. Not carrier cost.
+		measure 'Freight Value (Delivered)' = ```
+				CALCULATE(
+				    SUM('FactOrderItems'[freight_value]),
+				    REMOVEFILTERS('DimOrderStatus'),
+				    'DimOrderStatus'[order_status] = "delivered"
+				)
+				```
+			formatString: "R$ "#,##0.00;-"R$ "#,##0.00;"R$ "0.00
+			displayFolder: 01 Executive
+
+		/// Total merchandise plus billed freight (BRL) for delivered orders.
+		measure 'Gross Order Value (Delivered)' = [Merchandise GMV] + [Freight Value (Delivered)]
+			formatString: "R$ "#,##0.00;-"R$ "#,##0.00;"R$ "0.00
+			displayFolder: 01 Executive
+
+		/// Recorded payment transactions (BRL) for delivered orders. Not confirmed net cash settlement.
+		measure 'Recorded Payment Value (Delivered)' = ```
+				CALCULATE(
+				    SUM('FactPayments'[payment_value]),
+				    REMOVEFILTERS('DimOrderStatus'),
+				    'DimOrderStatus'[order_status] = "delivered"
+				)
+				```
+			formatString: "R$ "#,##0.00;-"R$ "#,##0.00;"R$ "0.00
+			displayFolder: 01 Executive
+
+		/// Recorded payment transactions (BRL) across all order statuses in current filter context.
+		measure 'Recorded Payment Value (All Statuses)' = SUM('FactPayments'[payment_value])
+			formatString: "R$ "#,##0.00;-"R$ "#,##0.00;"R$ "0.00
+			displayFolder: 01 Executive
+
+		/// Average merchandise value per delivered order (BRL, excl. freight). Do not slice by Product or Seller without using Delivered Orders (From Items).
+		measure 'Average Order Value (AOV)' = DIVIDE([Merchandise GMV], [Delivered Orders])
+			formatString: "R$ "#,##0.00;-"R$ "#,##0.00;"R$ "0.00
+			displayFolder: 01 Executive
+
+		/// Share of all placed orders that reached delivered status. Denominator ignores status cross-filters.
+		measure 'Order Completion Rate' = ```
+				DIVIDE(
+				    [Delivered Orders],
+				    CALCULATE([Total Orders], REMOVEFILTERS('DimOrderStatus'))
+				)
+				```
+			formatString: 0.00%
+			displayFolder: 01 Executive
+
+		/// Share of all placed orders marked canceled. Denominator ignores status cross-filters.
+		measure 'Cancellation Rate' = ```
+				DIVIDE(
+				    [Canceled Orders],
+				    CALCULATE([Total Orders], REMOVEFILTERS('DimOrderStatus'))
+				)
+				```
+			formatString: 0.00%
+			displayFolder: 01 Executive
+
+		/// Share of all placed orders marked unavailable. Denominator ignores status cross-filters.
+		measure 'Unavailable Order Rate' = ```
+				DIVIDE(
+				    [Unavailable Orders],
+				    CALCULATE([Total Orders], REMOVEFILTERS('DimOrderStatus'))
+				)
+				```
+			formatString: 0.00%
+			displayFolder: 01 Executive
+
+		/// Merchandise GMV restricted strictly to the 19 complete reporting months (2017-02 to 2018-08).
+		measure 'Monthly Merchandise GMV (Complete Only)' = ```
+				CALCULATE(
+				    [Merchandise GMV],
+				    'DimDate'[is_complete_reporting_month] = TRUE()
+				)
+				```
+			formatString: "R$ "#,##0.00;-"R$ "#,##0.00;"R$ "0.00
+			displayFolder: 02 Growth
+
+		/// Prior calendar month GMV within the complete window. Returns BLANK on 2017-02, incomplete months, and multi-month totals.
+		measure 'Previous Month GMV' = ```
+				VAR CurrentMonth = SELECTEDVALUE('DimDate'[year_month])
+				VAR CurrentMonthStart = DATE(YEAR(MIN('DimDate'[date_key])), MONTH(MIN('DimDate'[date_key])), 1)
+				VAR PrevMonthStart = EDATE(CurrentMonthStart, -1)
+				VAR PrevMonthEnd = CurrentMonthStart - 1
+				RETURN
+				    IF(
+				        NOT ISBLANK(CurrentMonth)
+				            && SELECTEDVALUE('DimDate'[is_complete_reporting_month]) = TRUE()
+				            && CurrentMonthStart > DATE(2017, 2, 1),
+				        CALCULATE(
+				            [Merchandise GMV],
+				            REMOVEFILTERS('DimDate'),
+				            'DimDate'[date_key] >= PrevMonthStart,
+				            'DimDate'[date_key] <= PrevMonthEnd
+				        ),
+				        BLANK()
+				    )
+				```
+			formatString: "R$ "#,##0.00;-"R$ "#,##0.00;"R$ "0.00
+			displayFolder: 02 Growth
+
+		/// Month-over-month GMV growth % strictly inside complete months (2017-03 to 2018-08).
+		measure 'MoM Growth %' = ```
+				VAR CurGMV = [Merchandise GMV]
+				VAR PrevGMV = [Previous Month GMV]
+				RETURN
+				    IF(
+				        ISBLANK(PrevGMV),
+				        BLANK(),
+				        DIVIDE(CurGMV - PrevGMV, PrevGMV)
+				    )
+				```
+			formatString: 0.00%
+			displayFolder: 02 Growth
+
+		/// Same calendar period one year prior strictly for comparable Feb-Aug 2018 months (and Feb-Aug 2018 subtotal).
+		measure 'Previous Year GMV (YoY Comparable)' = ```
+				VAR PrevYearDates = SAMEPERIODLASTYEAR('DimDate'[date_key])
+				RETURN
+				    IF(
+				        SELECTEDVALUE('DimDate'[is_yoy_comparable_month]) = TRUE()
+				            && SELECTEDVALUE('DimDate'[year_num]) = 2018,
+				        CALCULATE(
+				            [Merchandise GMV],
+				            REMOVEFILTERS('DimDate'),
+				            PrevYearDates
+				        ),
+				        BLANK()
+				    )
+				```
+			formatString: "R$ "#,##0.00;-"R$ "#,##0.00;"R$ "0.00
+			displayFolder: 02 Growth
+
+		/// Year-over-year GMV growth % strictly for comparable Feb-Aug 2018 vs. Feb-Aug 2017.
+		measure 'YoY Growth %' = ```
+				VAR CurGMV = [Merchandise GMV]
+				VAR PrevYearGMV = [Previous Year GMV (YoY Comparable)]
+				RETURN
+				    IF(
+				        ISBLANK(PrevYearGMV),
+				        BLANK(),
+				        DIVIDE(CurGMV - PrevYearGMV, PrevYearGMV)
+				    )
+				```
+			formatString: 0.00%
+			displayFolder: 02 Growth
+
+		/// Average of monthly GMV totals across the trailing 3 complete calendar months (matches SQL v_monthly_growth). Not daily average.
+		measure 'Rolling 3M GMV' = ```
+				VAR CurrentMonth = SELECTEDVALUE('DimDate'[year_month])
+				VAR EndDate = EOMONTH(MAX('DimDate'[date_key]), 0)
+				VAR StartDate = EOMONTH(EndDate, -3) + 1
+				VAR MonthsInWindow =
+				    CALCULATETABLE(
+				        VALUES('DimDate'[year_month]),
+				        REMOVEFILTERS('DimDate'),
+				        'DimDate'[date_key] >= StartDate,
+				        'DimDate'[date_key] <= EndDate,
+				        'DimDate'[is_complete_reporting_month] = TRUE()
+				    )
+				RETURN
+				    IF(
+				        NOT ISBLANK(CurrentMonth)
+				            && SELECTEDVALUE('DimDate'[is_complete_reporting_month]) = TRUE(),
+				        AVERAGEX(
+				            MonthsInWindow,
+				            VAR TargetMonth = 'DimDate'[year_month]
+				            RETURN
+				                CALCULATE(
+				                    [Merchandise GMV],
+				                    REMOVEFILTERS('DimDate'),
+				                    'DimDate'[year_month] = TargetMonth
+				                )
+				        ),
+				        BLANK()
+				    )
+				```
+			formatString: "R$ "#,##0.00;-"R$ "#,##0.00;"R$ "0.00
+			displayFolder: 02 Growth
+
+		/// Running total of delivered Merchandise GMV across all selected dates (works cleanly at date, month, quarter, and year grains).
+		measure 'Cumulative GMV' = ```
+				VAR MaxDate = MAX('DimDate'[date_key])
+				RETURN
+				    CALCULATE(
+				        [Merchandise GMV],
+				        FILTER(
+				            ALLSELECTED('DimDate'),
+				            'DimDate'[date_key] <= MaxDate
+				        )
+				    )
+				```
+			formatString: "R$ "#,##0.00;-"R$ "#,##0.00;"R$ "0.00
+			displayFolder: 02 Growth
+
+		/// Fixed 2018-10-18 snapshot count of delivered customers with >= 2 distinct delivered order_ids.
+		measure 'Delivered Repeat Customers (Snapshot)' = ```
+				CALCULATE(
+				    COUNTROWS('DimCustomer'),
+				    'DimCustomer'[segment_sort_order_snapshot] <= 6,
+				    'DimCustomer'[is_repeat_by_order_id_snapshot] = TRUE()
+				)
+				```
+			formatString: #,##0
+			displayFolder: 03 Customer
+
+		/// Fixed 2018-10-18 snapshot count of delivered customers buying on >= 2 distinct calendar dates (excludes same-day-only repeats).
+		measure 'Delivered Repeat Customers (Distinct Day Snapshot)' = ```
+				CALCULATE(
+				    COUNTROWS('DimCustomer'),
+				    'DimCustomer'[segment_sort_order_snapshot] <= 6,
+				    'DimCustomer'[is_repeat_by_day_snapshot] = TRUE()
+				)
+				```
+			formatString: #,##0
+			displayFolder: 03 Customer
+
+		/// Fixed 2018-10-18 snapshot count of customers with >= 1 delivered order (excludes 'No Delivered Order').
+		measure 'Delivered Customers (Snapshot)' = ```
+				CALCULATE(
+				    COUNTROWS('DimCustomer'),
+				    'DimCustomer'[segment_sort_order_snapshot] <= 6
+				)
+				```
+			formatString: #,##0
+			displayFolder: 03 Customer
+
+		/// Share of delivered snapshot customers who placed >= 2 distinct delivered orders (order-ID definition).
+		measure 'Repeat Purchase Rate (Order-ID)' = DIVIDE([Delivered Repeat Customers (Snapshot)], [Delivered Customers (Snapshot)])
+			formatString: 0.00%
+			displayFolder: 03 Customer
+
+		/// Sum of observed delivered merchandise spend (BRL) from the fixed 2018-10-18 customer snapshot. Not predictive CLV.
+		measure 'Customer Segment GMV (Snapshot)' = ```
+				CALCULATE(
+				    SUM('DimCustomer'[observed_gmv_brl_snapshot]),
+				    'DimCustomer'[segment_sort_order_snapshot] <= 6
+				)
+				```
+			formatString: "R$ "#,##0.00;-"R$ "#,##0.00;"R$ "0.00
+			displayFolder: 03 Customer
+
+		/// Segment share of total delivered snapshot GMV within current region filter.
+		measure 'Customer Segment GMV Share %' = ```
+				DIVIDE(
+				    [Customer Segment GMV (Snapshot)],
+				    CALCULATE(
+				        SUM('DimCustomer'[observed_gmv_brl_snapshot]),
+				        REMOVEFILTERS('DimCustomer'[customer_segment_snapshot], 'DimCustomer'[segment_sort_order_snapshot]),
+				        'DimCustomer'[segment_sort_order_snapshot] <= 6
+				    )
+				)
+				```
+			formatString: 0.00%
+			displayFolder: 03 Customer
+
+		/// Average observed merchandise spend per delivered snapshot customer (BRL). Not future CLV.
+		measure 'Observed Avg Customer Spend' = DIVIDE([Customer Segment GMV (Snapshot)], [Delivered Customers (Snapshot)])
+			formatString: "R$ "#,##0.00;-"R$ "#,##0.00;"R$ "0.00
+			displayFolder: 03 Customer
+
+		/// Delivered orders with valid timestamps eligible for calendar-date delivery SLA KPIs.
+		measure 'SLA-Eligible Orders' = ```
+				CALCULATE(
+				    COUNTROWS('FactOrders'),
+				    'FactOrders'[is_eligible_for_delivery_kpi] = TRUE()
+				)
+				```
+			formatString: #,##0
+			displayFolder: 04 Operations
+
+		/// SLA-eligible orders delivered after the promised calendar date (primary calendar-date SLA rule).
+		measure 'Late Deliveries' = ```
+				CALCULATE(
+				    COUNTROWS('FactOrders'),
+				    'FactOrders'[is_eligible_for_delivery_kpi] = TRUE(),
+				    'FactOrders'[is_late_delivery] = TRUE()
+				)
+				```
+			formatString: #,##0
+			displayFolder: 04 Operations
+
+		/// SLA-eligible orders delivered on or before the promised calendar date.
+		measure 'On-Time Deliveries' = ```
+				CALCULATE(
+				    COUNTROWS('FactOrders'),
+				    'FactOrders'[is_eligible_for_delivery_kpi] = TRUE(),
+				    'FactOrders'[is_late_delivery] = FALSE()
+				)
+				```
+			formatString: #,##0
+			displayFolder: 04 Operations
+
+		/// Share of SLA-eligible orders arriving on or before the promised calendar date.
+		measure 'On-Time Delivery Rate' = DIVIDE([On-Time Deliveries], [SLA-Eligible Orders])
+			formatString: 0.00%
+			displayFolder: 04 Operations
+
+		/// Share of SLA-eligible orders arriving after the promised calendar date.
+		measure 'Late Delivery Rate' = DIVIDE([Late Deliveries], [SLA-Eligible Orders])
+			formatString: 0.00%
+			displayFolder: 04 Operations
+
+		/// Mean delivery lead time in days among SLA-eligible delivered orders.
+		measure 'Average Delivery Duration (Days)' = ```
+				CALCULATE(
+				    AVERAGE('FactOrders'[delivery_duration_days]),
+				    'FactOrders'[is_eligible_for_delivery_kpi] = TRUE()
+				)
+				```
+			formatString: 0.00
+			displayFolder: 04 Operations
+
+		/// Distinct delivered orders with at least one recorded review.
+		measure 'Reviewed Orders (Delivered)' = ```
+				CALCULATE(
+				    DISTINCTCOUNT('FactReviews'[order_id]),
+				    REMOVEFILTERS('DimOrderStatus'),
+				    'DimOrderStatus'[order_status] = "delivered"
+				)
+				```
+			formatString: #,##0
+			displayFolder: 04 Operations
+
+		/// Share of delivered orders that received at least one customer review.
+		measure 'Review Coverage (Delivered)' = DIVIDE([Reviewed Orders (Delivered)], [Delivered Orders])
+			formatString: 0.00%
+			displayFolder: 04 Operations
+
+		/// Unweighted average review score (1-5) at native review-record grain.
+		measure 'Avg Review Score (Record Grain)' = AVERAGE('FactReviews'[review_score])
+			formatString: 0.000
+			displayFolder: 04 Operations
+
+		/// Equal-weighted order-level average review score (1-5). Prevents multi-review orders from overweighting.
+		measure 'Avg Review Score (Order-Weighted)' = ```
+				AVERAGEX(
+				    VALUES('FactReviews'[order_id]),
+				    CALCULATE(AVERAGE('FactReviews'[review_score]))
+				)
+				```
+			formatString: 0.000
+			displayFolder: 04 Operations
+
+		/// Order-weighted mean review score for SLA-eligible orders delivered on or before promised calendar date.
+		measure 'Avg Review Score (On-Time Delivered)' = ```
+				CALCULATE(
+				    [Avg Review Score (Order-Weighted)],
+				    'FactReviews'[is_eligible_for_delivery_kpi] = TRUE(),
+				    'FactReviews'[is_late_delivery] = FALSE()
+				)
+				```
+			formatString: 0.000
+			displayFolder: 04 Operations
+
+		/// Order-weighted mean review score for SLA-eligible orders delivered after promised calendar date. Association only, not causation.
+		measure 'Avg Review Score (Late Delivered)' = ```
+				CALCULATE(
+				    [Avg Review Score (Order-Weighted)],
+				    'FactReviews'[is_eligible_for_delivery_kpi] = TRUE(),
+				    'FactReviews'[is_late_delivery] = TRUE()
+				)
+				```
+			formatString: 0.000
+			displayFolder: 04 Operations
+
+		/// Distinct delivered orders containing at least one matching item. Use this on Product, Category, and Seller pages.
+		measure 'Delivered Orders (From Items)' = ```
+				CALCULATE(
+				    DISTINCTCOUNT('FactOrderItems'[order_id]),
+				    REMOVEFILTERS('DimOrderStatus'),
+				    'DimOrderStatus'[order_status] = "delivered"
+				)
+				```
+			formatString: #,##0
+			displayFolder: 05 Product & Seller
+
+		/// Distinct products sold in delivered orders.
+		measure 'Products Sold (Delivered)' = ```
+				CALCULATE(
+				    DISTINCTCOUNT('FactOrderItems'[product_id]),
+				    REMOVEFILTERS('DimOrderStatus'),
+				    'DimOrderStatus'[order_status] = "delivered"
+				)
+				```
+			formatString: #,##0
+			displayFolder: 05 Product & Seller
+
+		/// Distinct English product categories with at least one delivered order in current filter context.
+		measure 'Categories Active (Delivered)' = ```
+				COUNTROWS(
+				    FILTER(
+				        VALUES('DimProduct'[category_english]),
+				        [Delivered Orders (From Items)] > 0
+				    )
+				)
+				```
+			formatString: #,##0
+			displayFolder: 05 Product & Seller
+
+		/// Billed freight as a percentage of delivered Merchandise GMV.
+		measure 'Freight-to-GMV %' = DIVIDE([Freight Value (Delivered)], [Merchandise GMV])
+			formatString: 0.00%
+			displayFolder: 05 Product & Seller
+
+		/// Category share of total delivered Merchandise GMV across all categories in current Date/Geo context (returns true 9.33% when filtered to health_beauty).
+		measure 'Category GMV Share %' = ```
+				DIVIDE(
+				    [Merchandise GMV],
+				    CALCULATE(
+				        [Merchandise GMV],
+				        REMOVEFILTERS('DimProduct'[category_english])
+				    )
+				)
+				```
+			formatString: 0.00%
+			displayFolder: 05 Product & Seller
+
+		/// Marketplace dense rank of product category by delivered Merchandise GMV. Returns BLANK if no delivered GMV.
+		measure 'Category GMV Rank' = ```
+				IF(
+				    NOT ISBLANK([Merchandise GMV]),
+				    RANKX(
+				        ALL('DimProduct'[category_english]),
+				        [Merchandise GMV],
+				        ,
+				        DESC,
+				        DENSE
+				    ),
+				    BLANK()
+				)
+				```
+			formatString: #,##0
+			displayFolder: 05 Product & Seller
+
+		/// Distinct sellers with at least one item in delivered orders.
+		measure 'Active Sellers (Delivered)' = ```
+				CALCULATE(
+				    DISTINCTCOUNT('FactOrderItems'[seller_id]),
+				    REMOVEFILTERS('DimOrderStatus'),
+				    'DimOrderStatus'[order_status] = "delivered"
+				)
+				```
+			formatString: #,##0
+			displayFolder: 05 Product & Seller
+
+		/// Seller share of total delivered Merchandise GMV across all sellers in current Date/Geo/Product context.
+		measure 'Seller GMV Share %' = ```
+				DIVIDE(
+				    [Merchandise GMV],
+				    CALCULATE(
+				        [Merchandise GMV],
+				        REMOVEFILTERS('DimSeller')
+				    )
+				)
+				```
+			formatString: 0.00%
+			displayFolder: 05 Product & Seller
+
+		/// Late delivery rate from SellerScorecardSnapshot strictly using single-seller delivered orders (no multi-seller blame).
+		measure 'Single-Seller Late Rate (Scorecard)' = ```
+				VAR LateCnt = SUM('SellerScorecardSnapshot'[single_seller_late_orders])
+				VAR EligCnt = SUM('SellerScorecardSnapshot'[single_seller_sla_eligible_orders])
+				RETURN
+				    DIVIDE(LateCnt, EligCnt)
+				```
+			formatString: 0.00%
+			displayFolder: 05 Product & Seller
+
+		/// Descending cumulative share of delivered Merchandise GMV by product category (Pareto curve; 18 of 74 categories reach ~80%).
+		measure 'Category Cumulative GMV %' = ```
+				VAR CurrentGMV = [Merchandise GMV]
+				VAR CategoryTotals =
+				    CALCULATETABLE(
+				        ADDCOLUMNS(
+				            VALUES('DimProduct'[category_english]),
+				            "@GMV", [Merchandise GMV]
+				        ),
+				        REMOVEFILTERS('DimProduct'[category_english])
+				    )
+				VAR CumulativeGMV =
+				    SUMX(
+				        FILTER(
+				            CategoryTotals,
+				            NOT ISBLANK([@GMV])
+				                && [@GMV] >= CurrentGMV
+				        ),
+				        [@GMV]
+				    )
+				RETURN
+				    IF(
+				        ISINSCOPE('DimProduct'[category_english])
+				            && NOT ISBLANK(CurrentGMV),
+				        DIVIDE(
+				            CumulativeGMV,
+				            SUMX(CategoryTotals, [@GMV])
+				        )
+				    )
+				```
+			formatString: 0.00%
+			displayFolder: 05 Product & Seller

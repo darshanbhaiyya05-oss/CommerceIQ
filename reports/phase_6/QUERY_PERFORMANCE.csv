@@ -1,0 +1,9 @@
+query_name,planning_time_ms,execution_time_ms,wall_time_ms,top_node_type,shared_hit_blocks,shared_read_blocks,has_seq_scan,has_index_scan
+executive_kpis,5.26,3947.88,3975.81,Aggregate,16095,0,True,True
+monthly_growth,6.27,2376.38,2387.22,WindowAgg,14768,0,True,True
+category_pareto,0.82,1918.31,1921.09,Sort,4320,0,True,False
+regional_performance,1.52,2056.49,2060.13,Subquery Scan,7820,0,True,True
+seller_top50,1.02,2086.21,2089.05,Sort,6970,0,True,True
+payment_performance,0.31,1236.2,1237.58,Sort,1970,0,True,False
+review_summary,1.34,2537.3,2540.4,Result,13224,1030,True,True
+reconciliation_buckets,1.14,1816.79,1819.67,Aggregate,22451,0,True,True

@@ -1,0 +1,457 @@
+{
+  "overall_passed": true,
+  "tests_total": 38,
+  "tests_passed": 38,
+  "tests_failed": 0,
+  "table_row_counts": [
+    {
+      "layer": "staging",
+      "table": "staging.orders",
+      "expected_rows": 99441,
+      "actual_rows": 99441,
+      "matched": true
+    },
+    {
+      "layer": "staging",
+      "table": "staging.customers",
+      "expected_rows": 99441,
+      "actual_rows": 99441,
+      "matched": true
+    },
+    {
+      "layer": "staging",
+      "table": "staging.order_items",
+      "expected_rows": 112650,
+      "actual_rows": 112650,
+      "matched": true
+    },
+    {
+      "layer": "staging",
+      "table": "staging.payments",
+      "expected_rows": 103886,
+      "actual_rows": 103886,
+      "matched": true
+    },
+    {
+      "layer": "staging",
+      "table": "staging.reviews",
+      "expected_rows": 99224,
+      "actual_rows": 99224,
+      "matched": true
+    },
+    {
+      "layer": "staging",
+      "table": "staging.products",
+      "expected_rows": 32951,
+      "actual_rows": 32951,
+      "matched": true
+    },
+    {
+      "layer": "staging",
+      "table": "staging.sellers",
+      "expected_rows": 3095,
+      "actual_rows": 3095,
+      "matched": true
+    },
+    {
+      "layer": "staging",
+      "table": "staging.category_translation",
+      "expected_rows": 74,
+      "actual_rows": 74,
+      "matched": true
+    },
+    {
+      "layer": "staging",
+      "table": "staging.geolocation",
+      "expected_rows": 738332,
+      "actual_rows": 738332,
+      "matched": true
+    },
+    {
+      "layer": "staging",
+      "table": "staging.geography_lookup",
+      "expected_rows": 19177,
+      "actual_rows": 19177,
+      "matched": true
+    },
+    {
+      "layer": "dw",
+      "table": "dw.dim_date",
+      "expected_rows": 852,
+      "actual_rows": 852,
+      "matched": true
+    },
+    {
+      "layer": "dw",
+      "table": "dw.dim_order_status",
+      "expected_rows": 8,
+      "actual_rows": 8,
+      "matched": true
+    },
+    {
+      "layer": "dw",
+      "table": "dw.dim_geography",
+      "expected_rows": 19177,
+      "actual_rows": 19177,
+      "matched": true
+    },
+    {
+      "layer": "dw",
+      "table": "dw.dim_customers",
+      "expected_rows": 96096,
+      "actual_rows": 96096,
+      "matched": true
+    },
+    {
+      "layer": "dw",
+      "table": "dw.dim_products",
+      "expected_rows": 32951,
+      "actual_rows": 32951,
+      "matched": true
+    },
+    {
+      "layer": "dw",
+      "table": "dw.dim_sellers",
+      "expected_rows": 3095,
+      "actual_rows": 3095,
+      "matched": true
+    },
+    {
+      "layer": "dw",
+      "table": "dw.fact_orders",
+      "expected_rows": 99441,
+      "actual_rows": 99441,
+      "matched": true
+    },
+    {
+      "layer": "dw",
+      "table": "dw.fact_order_items",
+      "expected_rows": 112650,
+      "actual_rows": 112650,
+      "matched": true
+    },
+    {
+      "layer": "dw",
+      "table": "dw.fact_payments",
+      "expected_rows": 103886,
+      "actual_rows": 103886,
+      "matched": true
+    },
+    {
+      "layer": "dw",
+      "table": "dw.fact_reviews",
+      "expected_rows": 99224,
+      "actual_rows": 99224,
+      "matched": true
+    }
+  ],
+  "financial_reconciliation": [
+    {
+      "metric": "all_orders_merchandise",
+      "csv_brl": "13591643.70",
+      "staging_brl": "13591643.70",
+      "dw_brl": "13591643.70",
+      "benchmark_brl": "13591643.70",
+      "diff_dw_minus_csv": "0.00",
+      "diff_dw_minus_benchmark": "0.00",
+      "reconciled": true
+    },
+    {
+      "metric": "all_orders_freight",
+      "csv_brl": "2251909.54",
+      "staging_brl": "2251909.54",
+      "dw_brl": "2251909.54",
+      "benchmark_brl": "2251909.54",
+      "diff_dw_minus_csv": "0.00",
+      "diff_dw_minus_benchmark": "0.00",
+      "reconciled": true
+    },
+    {
+      "metric": "all_orders_payments",
+      "csv_brl": "16008872.12",
+      "staging_brl": "16008872.12",
+      "dw_brl": "16008872.12",
+      "benchmark_brl": "16008872.12",
+      "diff_dw_minus_csv": "0.00",
+      "diff_dw_minus_benchmark": "0.00",
+      "reconciled": true
+    },
+    {
+      "metric": "delivered_gmv",
+      "csv_brl": "13221498.11",
+      "staging_brl": "13221498.11",
+      "dw_brl": "13221498.11",
+      "benchmark_brl": "13221498.11",
+      "diff_dw_minus_csv": "0.00",
+      "diff_dw_minus_benchmark": "0.00",
+      "reconciled": true
+    },
+    {
+      "metric": "delivered_freight",
+      "csv_brl": "2198275.64",
+      "staging_brl": "2198275.64",
+      "dw_brl": "2198275.64",
+      "benchmark_brl": "2198275.64",
+      "diff_dw_minus_csv": "0.00",
+      "diff_dw_minus_benchmark": "0.00",
+      "reconciled": true
+    },
+    {
+      "metric": "delivered_gross",
+      "csv_brl": "15419773.75",
+      "staging_brl": "15419773.75",
+      "dw_brl": "15419773.75",
+      "benchmark_brl": "15419773.75",
+      "diff_dw_minus_csv": "0.00",
+      "diff_dw_minus_benchmark": "0.00",
+      "reconciled": true
+    },
+    {
+      "metric": "delivered_payments",
+      "csv_brl": "15422461.77",
+      "staging_brl": "15422461.77",
+      "dw_brl": "15422461.77",
+      "benchmark_brl": "15422461.77",
+      "diff_dw_minus_csv": "0.00",
+      "diff_dw_minus_benchmark": "0.00",
+      "reconciled": true
+    }
+  ],
+  "fanout_cte_check": {
+    "order_count": 99441,
+    "merchandise_brl": "13591643.70",
+    "freight_brl": "2251909.54",
+    "payments_brl": "16008872.12",
+    "passed": true
+  },
+  "tests": [
+    {
+      "category": "row_counts",
+      "test": "count_staging.orders",
+      "passed": true,
+      "detail": "expected=99441, actual=99441"
+    },
+    {
+      "category": "row_counts",
+      "test": "count_staging.customers",
+      "passed": true,
+      "detail": "expected=99441, actual=99441"
+    },
+    {
+      "category": "row_counts",
+      "test": "count_staging.order_items",
+      "passed": true,
+      "detail": "expected=112650, actual=112650"
+    },
+    {
+      "category": "row_counts",
+      "test": "count_staging.payments",
+      "passed": true,
+      "detail": "expected=103886, actual=103886"
+    },
+    {
+      "category": "row_counts",
+      "test": "count_staging.reviews",
+      "passed": true,
+      "detail": "expected=99224, actual=99224"
+    },
+    {
+      "category": "row_counts",
+      "test": "count_staging.products",
+      "passed": true,
+      "detail": "expected=32951, actual=32951"
+    },
+    {
+      "category": "row_counts",
+      "test": "count_staging.sellers",
+      "passed": true,
+      "detail": "expected=3095, actual=3095"
+    },
+    {
+      "category": "row_counts",
+      "test": "count_staging.category_translation",
+      "passed": true,
+      "detail": "expected=74, actual=74"
+    },
+    {
+      "category": "row_counts",
+      "test": "count_staging.geolocation",
+      "passed": true,
+      "detail": "expected=738332, actual=738332"
+    },
+    {
+      "category": "row_counts",
+      "test": "count_staging.geography_lookup",
+      "passed": true,
+      "detail": "expected=19177, actual=19177"
+    },
+    {
+      "category": "row_counts",
+      "test": "count_dw.dim_date",
+      "passed": true,
+      "detail": "expected=852, actual=852"
+    },
+    {
+      "category": "row_counts",
+      "test": "count_dw.dim_order_status",
+      "passed": true,
+      "detail": "expected=8, actual=8"
+    },
+    {
+      "category": "row_counts",
+      "test": "count_dw.dim_geography",
+      "passed": true,
+      "detail": "expected=19177, actual=19177"
+    },
+    {
+      "category": "row_counts",
+      "test": "count_dw.dim_customers",
+      "passed": true,
+      "detail": "expected=96096, actual=96096"
+    },
+    {
+      "category": "row_counts",
+      "test": "count_dw.dim_products",
+      "passed": true,
+      "detail": "expected=32951, actual=32951"
+    },
+    {
+      "category": "row_counts",
+      "test": "count_dw.dim_sellers",
+      "passed": true,
+      "detail": "expected=3095, actual=3095"
+    },
+    {
+      "category": "row_counts",
+      "test": "count_dw.fact_orders",
+      "passed": true,
+      "detail": "expected=99441, actual=99441"
+    },
+    {
+      "category": "row_counts",
+      "test": "count_dw.fact_order_items",
+      "passed": true,
+      "detail": "expected=112650, actual=112650"
+    },
+    {
+      "category": "row_counts",
+      "test": "count_dw.fact_payments",
+      "passed": true,
+      "detail": "expected=103886, actual=103886"
+    },
+    {
+      "category": "row_counts",
+      "test": "count_dw.fact_reviews",
+      "passed": true,
+      "detail": "expected=99224, actual=99224"
+    },
+    {
+      "category": "financial_reconciliation",
+      "test": "recon_all_orders_merchandise",
+      "passed": true,
+      "detail": "csv=13591643.70, stg=13591643.70, dw=13591643.70, bench=13591643.70"
+    },
+    {
+      "category": "financial_reconciliation",
+      "test": "recon_all_orders_freight",
+      "passed": true,
+      "detail": "csv=2251909.54, stg=2251909.54, dw=2251909.54, bench=2251909.54"
+    },
+    {
+      "category": "financial_reconciliation",
+      "test": "recon_all_orders_payments",
+      "passed": true,
+      "detail": "csv=16008872.12, stg=16008872.12, dw=16008872.12, bench=16008872.12"
+    },
+    {
+      "category": "financial_reconciliation",
+      "test": "recon_delivered_gmv",
+      "passed": true,
+      "detail": "csv=13221498.11, stg=13221498.11, dw=13221498.11, bench=13221498.11"
+    },
+    {
+      "category": "financial_reconciliation",
+      "test": "recon_delivered_freight",
+      "passed": true,
+      "detail": "csv=2198275.64, stg=2198275.64, dw=2198275.64, bench=2198275.64"
+    },
+    {
+      "category": "financial_reconciliation",
+      "test": "recon_delivered_gross",
+      "passed": true,
+      "detail": "csv=15419773.75, stg=15419773.75, dw=15419773.75, bench=15419773.75"
+    },
+    {
+      "category": "financial_reconciliation",
+      "test": "recon_delivered_payments",
+      "passed": true,
+      "detail": "csv=15422461.77, stg=15422461.77, dw=15422461.77, bench=15422461.77"
+    },
+    {
+      "category": "business_validation",
+      "test": "delivered_orders",
+      "passed": true,
+      "detail": "actual=96478, expected=96478"
+    },
+    {
+      "category": "business_validation",
+      "test": "unique_persistent_customers",
+      "passed": true,
+      "detail": "actual=96096, expected=96096"
+    },
+    {
+      "category": "business_validation",
+      "test": "delivered_unique_customers",
+      "passed": true,
+      "detail": "actual=93358, expected=93358"
+    },
+    {
+      "category": "business_validation",
+      "test": "orders_without_items",
+      "passed": true,
+      "detail": "actual=775, expected=775"
+    },
+    {
+      "category": "business_validation",
+      "test": "orders_without_payments",
+      "passed": true,
+      "detail": "actual=1, expected=1"
+    },
+    {
+      "category": "business_validation",
+      "test": "orders_without_reviews",
+      "passed": true,
+      "detail": "actual=768, expected=768"
+    },
+    {
+      "category": "business_validation",
+      "test": "late_deliveries_date_only",
+      "passed": true,
+      "detail": "actual=6534, expected=6534"
+    },
+    {
+      "category": "integrity",
+      "test": "ineligible_orders_null_sla",
+      "passed": true,
+      "detail": "violations=0"
+    },
+    {
+      "category": "integrity",
+      "test": "zip_codes_5digit_format",
+      "passed": true,
+      "detail": "bad_zips=0, leading_zero_prefixes=4363"
+    },
+    {
+      "category": "integrity",
+      "test": "child_fact_parent_context_match",
+      "passed": true,
+      "detail": "mismatches=0"
+    },
+    {
+      "category": "fanout_prevention",
+      "test": "cte_preagg_matches_native_fact_grains",
+      "passed": true,
+      "detail": "orders=99441, merch=13591643.70, freight=2251909.54, payments=16008872.12"
+    }
+  ]
+}

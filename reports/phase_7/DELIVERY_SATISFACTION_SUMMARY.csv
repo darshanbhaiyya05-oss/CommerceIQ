@@ -1,0 +1,3 @@
+delivery_group,reviewed_orders_order_grain,avg_review_score_order_weighted,median_review_score_order_weighted,pure_1star_orders_pct,pure_5star_orders_pct,review_records_count,avg_review_score_record_grain,record_1star_pct
+On-Time / Early,89443,4.291,5.00,6.58,62.21,89944,4.290,6.63
+Late Delivery,6381,2.272,1.00,53.69,16.53,6409,2.271,53.74

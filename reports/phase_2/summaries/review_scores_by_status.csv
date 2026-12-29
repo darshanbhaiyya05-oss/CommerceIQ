@@ -1,0 +1,9 @@
+order_status,review_rows,distinct_orders_reviewed,avg_review_score
+approved,2,2,2.5
+canceled,609,605,1.811
+created,3,3,2.333
+delivered,96361,95832,4.156
+invoiced,313,309,1.661
+processing,296,295,1.277
+shipped,1043,1032,2.009
+unavailable,597,595,1.531

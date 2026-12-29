@@ -1,0 +1,21 @@
+# CommerceIQ — Python Dependencies (Phase 3 Baseline)
+# Tested in isolated .venv with Python 3.13.7
+
+# Core data processing & numerical computation
+pandas==3.0.3
+numpy==2.4.4
+
+# Phase 2 EDA & statistical testing
+matplotlib==3.11.1
+seaborn==0.13.2
+scipy==1.18.0
+
+# PostgreSQL driver (Phase 5 ETL)
+psycopg[binary]==3.3.11
+
+# Jupyter notebook execution
+jupyter==1.1.1
+notebook==7.6.1
+nbconvert==7.17.1
+nbformat==5.11.0
+ipykernel==7.3.0

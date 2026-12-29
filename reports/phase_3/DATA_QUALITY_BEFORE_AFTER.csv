@@ -1,0 +1,11 @@
+dataset,raw_rows,processed_rows,removed_rows,raw_columns,processed_columns,added_fields,raw_null_cells,processed_null_cells,validation_status
+orders,99441,99441,0,8,27,19,4908,13815,VERIFIED
+customers,99441,99441,0,5,14,9,0,0,VERIFIED
+order_items,112650,112650,0,7,13,6,0,0,VERIFIED
+payments,103886,103886,0,5,10,5,0,0,VERIFIED
+reviews,99224,99224,0,7,16,9,145903,145903,VERIFIED
+products,32951,32951,0,9,16,7,2448,2448,VERIFIED
+sellers,3095,3095,0,4,9,5,0,0,VERIFIED
+translation,71,74,-3,2,3,1,0,0,VERIFIED
+geolocation,1000163,738332,261831,5,9,4,0,0,VERIFIED
+geography_lookup (consolidated),1000163,19177,980986,5,13,8,0,332,VERIFIED

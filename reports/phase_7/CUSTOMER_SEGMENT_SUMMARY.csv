@@ -1,0 +1,7 @@
+segment_sort_order,customer_segment,customer_count,customer_share_pct,segment_gmv_brl,gmv_share_pct,avg_observed_spend_brl,median_observed_spend_brl,avg_delivered_orders,avg_recency_days,median_recency_days
+1,Repeat High-Spend,952,1.02,476596.76,3.60,500.63,380.29,2.235,258.8,239.5
+2,Other Repeat Buyers,1849,1.98,251811.99,1.90,136.19,132.31,2.051,275.5,254.0
+3,Recent High-Spend One-Time,2857,3.06,1593896.34,12.06,557.89,390.00,1.000,117.6,119.0
+4,Recent Regular One-Time,23444,25.11,2090106.91,15.81,89.15,78.00,1.000,116.0,115.0
+5,Older High-Spend One-Time,7175,7.69,3801406.18,28.75,529.81,380.00,1.000,361.8,335.0
+6,Older Regular One-Time,57081,61.14,5007679.93,37.88,87.73,74.90,1.000,357.9,328.0

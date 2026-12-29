@@ -1,0 +1,104 @@
+{
+  "overall_passed": true,
+  "tests_total": 16,
+  "tests_passed": 16,
+  "tests_failed": 0,
+  "tests": [
+    {
+      "category": "phase6_baseline",
+      "test": "phase6_kpis_unchanged",
+      "passed": true,
+      "detail": "orders=99441, gmv=13221498.11"
+    },
+    {
+      "category": "customer",
+      "test": "v_customer_profile_count_93358",
+      "passed": true,
+      "detail": "actual=93358"
+    },
+    {
+      "category": "customer",
+      "test": "repeat_customers_order_id_2801",
+      "passed": true,
+      "detail": "actual=2801"
+    },
+    {
+      "category": "customer",
+      "test": "customer_gmv_matches_delivered_gmv",
+      "passed": true,
+      "detail": "actual=13221498.11"
+    },
+    {
+      "category": "segmentation",
+      "test": "segments_complete_exclusive_93358",
+      "passed": true,
+      "detail": "actual=93358"
+    },
+    {
+      "category": "segmentation",
+      "test": "segments_gmv_reconciled",
+      "passed": true,
+      "detail": "actual=13221498.11"
+    },
+    {
+      "category": "cohort",
+      "test": "month0_retention_all_100pct",
+      "passed": true,
+      "detail": "month0_rows=19, bad=0"
+    },
+    {
+      "category": "cohort",
+      "test": "no_right_censored_future_cells",
+      "passed": true,
+      "detail": "future_cells=0"
+    },
+    {
+      "category": "seller",
+      "test": "seller_scorecard_gmv_reconciled",
+      "passed": true,
+      "detail": "actual=13221498.11"
+    },
+    {
+      "category": "regional",
+      "test": "regional_diagnostics_gmv_reconciled",
+      "passed": true,
+      "detail": "actual=13221498.11"
+    },
+    {
+      "category": "product",
+      "test": "pareto_categories_80pct_verified",
+      "passed": true,
+      "detail": "categories_for_80pct=18"
+    },
+    {
+      "category": "product",
+      "test": "tiny_2017_baseline_growth_suppressed",
+      "passed": true,
+      "detail": "leaks=0"
+    },
+    {
+      "category": "delivery_reviews",
+      "test": "delivery_review_pairs_non_empty",
+      "passed": true,
+      "detail": "n=95824"
+    },
+    {
+      "category": "customer",
+      "test": "repeat_summary_matches_2801",
+      "passed": true,
+      "detail": "actual=2801"
+    },
+    {
+      "category": "seller",
+      "test": "single_seller_subset_valid",
+      "passed": true,
+      "detail": "violations=0"
+    },
+    {
+      "category": "phase6_baseline",
+      "test": "phase6_unchanged_post_deploy",
+      "passed": true,
+      "detail": "orders=99441, gmv=13221498.11"
+    }
+  ]
+}

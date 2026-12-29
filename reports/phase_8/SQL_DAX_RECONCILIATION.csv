@@ -1,0 +1,44 @@
+scope,kpi_or_measure,filter_context,sql_reference_value,unit,source_evidence,dax_actual_value,reconciliation_status
+Unfiltered,Total Orders,All,99441,orders,Phase 6 live KPI_RESULTS.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Unfiltered,Delivered Orders,status=delivered,96478,orders,Phase 6 live KPI_RESULTS.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Unfiltered,Canceled Orders,status=canceled,625,orders,Phase 6 live KPI_RESULTS.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Unfiltered,Unavailable Orders,status=unavailable,609,orders,Phase 6 live KPI_RESULTS.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Unfiltered,Total Unique Customers,All,96096,customers,Phase 6 live KPI_RESULTS.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Unfiltered,Delivered Unique Customers,status=delivered,93358,customers,Phase 6 live KPI_RESULTS.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Unfiltered,Delivered Merchandise GMV,status=delivered,13221498.11,BRL,Phase 6 live KPI_RESULTS.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Unfiltered,Delivered Freight Value,status=delivered,2198275.64,BRL,Phase 6 live KPI_RESULTS.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Unfiltered,Delivered Gross Order Value,status=delivered,15419773.75,BRL,Phase 6 live KPI_RESULTS.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Unfiltered,Delivered Recorded Payments,status=delivered,15422461.77,BRL,Phase 6 live KPI_RESULTS.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Unfiltered,Delivered AOV (excl. freight),status=delivered,137.04,BRL,Phase 6 live KPI_RESULTS.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Unfiltered,Delivered Repeat Customers (Order-ID),status=delivered,2801,customers,Phase 6/7 live summary,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Unfiltered,Delivered Repeat Purchase Rate,status=delivered,3.00,pct,Phase 6/7 live summary,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Unfiltered,SLA-Eligible Orders,is_eligible=TRUE,96470,orders,Phase 6 live KPI_RESULTS.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Unfiltered,On-Time Deliveries,calendar-date SLA,89936,orders,Phase 6 live KPI_RESULTS.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Unfiltered,Late Deliveries,calendar-date SLA,6534,orders,Phase 6 live KPI_RESULTS.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Unfiltered,Avg Review Score (Order-Weighted),All statuses,4.087,score_1_5,Phase 6 live KPI_RESULTS.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Unfiltered,Avg Review Score (On-Time Delivered),calendar-date SLA,4.2906,score_1_5,Phase 7 live STATISTICAL_RESULTS.json,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Unfiltered,Avg Review Score (Late Delivered),calendar-date SLA,2.2718,score_1_5,Phase 7 live STATISTICAL_RESULTS.json,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Filtered Month,Total Orders,year_month=2018-05,6873,orders,Validated staging CSV reference,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Filtered Month,Delivered Orders,year_month=2018-05,6749,orders,Validated staging CSV reference,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Filtered Month,Delivered Merchandise GMV,year_month=2018-05,977544.69,BRL,Validated staging CSV reference,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Filtered Month,Delivered AOV (excl. freight),year_month=2018-05,144.84,BRL,Validated staging CSV reference,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Filtered Month,Late Deliveries,year_month=2018-05,443,orders,Validated staging CSV reference,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Filtered Category,Delivered Merchandise GMV,category=health_beauty,1233131.72,BRL,Validated staging CSV reference,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Filtered Category,Delivered Orders (From Items),category=health_beauty,8647,orders,Validated staging CSV reference,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Filtered Category,Category GMV Share,category=health_beauty,9.33,pct,Validated staging CSV reference,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Filtered State,Delivered Orders,order_state=SP,40501,orders,Validated staging CSV reference,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Filtered State,Delivered Merchandise GMV,order_state=SP,5067633.16,BRL,Validated staging CSV reference,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Filtered State,Late Delivery Rate,order_state=SP,4.49,pct,Validated staging CSV reference,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Filtered Segment,Customer Count,segment=Repeat High-Spend,952,customers,Phase 7 live CUSTOMER_SEGMENT_SUMMARY.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Filtered Segment,Segment GMV,segment=Repeat High-Spend,476596.76,BRL,Phase 7 live CUSTOMER_SEGMENT_SUMMARY.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Filtered Seller,Delivered Merchandise GMV,seller=4869f7a5dfa277a7dca6462dcf3b52b2,226987.93,BRL,Phase 7 live SELLER_SCORECARD_TOP50.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Filtered Seller,Delivered Orders (From Items),seller=4869f7a5dfa277a7dca6462dcf3b52b2,1124,orders,Phase 7 live SELLER_SCORECARD_TOP50.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Filtered Seller,Seller GMV Share,seller=4869f7a5dfa277a7dca6462dcf3b52b2,1.7168,pct,Phase 7 live SELLER_SCORECARD_TOP50.csv,PENDING_POWER_BI_BUILD,PENDING_MANUAL_VERIFICATION
+Filtered Category,Category Cumulative GMV % (Rank 1 health_beauty),Block 11 TOPN(20),9.33,pct,SQL/staging Pareto cross-check,9.33,PASS
+Filtered Category,Category Cumulative GMV % (Top 5),Block 11 TOPN(20),39.83,pct,SQL/staging Pareto cross-check,39.83,PASS
+Filtered Category,Category Cumulative GMV % (Top 10),Block 11 TOPN(20),62.43,pct,SQL/staging Pareto cross-check,62.43,PASS
+Filtered Category,Category Cumulative GMV % (Top 17),Block 11 TOPN(20),79.69,pct,SQL/staging Pareto cross-check,79.69,PASS
+Filtered Category,Category Cumulative GMV % (Top 18),Block 11 TOPN(20),81.29,pct,SQL/staging Pareto cross-check,81.29,PASS
+Filtered Category,Top 18 Categories Delivered GMV,Block 11 TOPN(20),10747579.01,BRL,SQL/staging Pareto cross-check (diff 0.00),10747579.01,PASS
+Filtered Category,Category Cumulative GMV % (Top 20),Block 11 TOPN(20),84.06,pct,SQL/staging Pareto cross-check,84.06,PASS
+Filtered Category,Category Cumulative GMV % (Rank 74 check),Outside TOPN(20) scope,100.00,pct,SQL/staging Pareto expectation,NOT_EXECUTED,NOT_EXECUTED

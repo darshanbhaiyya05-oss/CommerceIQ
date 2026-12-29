@@ -1,0 +1,2 @@
+delivered_unique_customers,single_order_customers,repeat_customers_by_order_id,repeat_rate_by_order_id_pct,repeat_customers_by_distinct_day,repeat_rate_by_distinct_day_pct,same_day_only_repeat_customers,repeat_order_transitions,same_day_transitions,same_day_transition_pct,median_gap_days,mean_gap_days,avg_spend_one_time_brl,avg_spend_repeat_brl
+93358,90557,2801,3.000,2015,2.158,786,3120,922,29.55,29.46,79.15,137.96,260.05

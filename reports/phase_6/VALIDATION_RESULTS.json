@@ -1,0 +1,188 @@
+{
+  "overall_passed": true,
+  "tests_total": 30,
+  "tests_passed": 30,
+  "tests_failed": 0,
+  "tests": [
+    {
+      "category": "grain",
+      "test": "v_order_summary_unique_99441",
+      "passed": true,
+      "detail": "rows=99441, distinct=99441"
+    },
+    {
+      "category": "temporal",
+      "test": "missing_2016_11_flagged",
+      "passed": true,
+      "detail": "flagged_2016_11_rows=1"
+    },
+    {
+      "category": "temporal",
+      "test": "v_monthly_growth_19_complete_months",
+      "passed": true,
+      "detail": "rows=19"
+    },
+    {
+      "category": "temporal",
+      "test": "yoy_exact_7_comparable_months",
+      "passed": true,
+      "detail": "yoy_non_null_months=7"
+    },
+    {
+      "category": "reconciliation",
+      "test": "category_gmv_matches_delivered_gmv",
+      "passed": true,
+      "detail": "category_sum=13221498.11"
+    },
+    {
+      "category": "reconciliation",
+      "test": "regional_gmv_matches_delivered_gmv",
+      "passed": true,
+      "detail": "regional_sum=13221498.11"
+    },
+    {
+      "category": "reconciliation",
+      "test": "payment_view_matches_all_payments",
+      "passed": true,
+      "detail": "payment_sum=16008872.12"
+    },
+    {
+      "category": "grain",
+      "test": "v_payment_reconciliation_99441",
+      "passed": true,
+      "detail": "rows=99441"
+    },
+    {
+      "category": "null_handling",
+      "test": "missing_payment_distinguished_from_zero",
+      "passed": true,
+      "detail": "missing_payment_null_rows=1"
+    },
+    {
+      "category": "reconciliation",
+      "test": "seller_gmv_matches_delivered_gmv",
+      "passed": true,
+      "detail": "seller_sum=13221498.11"
+    },
+    {
+      "category": "geography",
+      "test": "historical_order_geography_non_null",
+      "passed": true,
+      "detail": "null_rows=0"
+    },
+    {
+      "category": "kpi_benchmark",
+      "test": "exec_total_orders",
+      "passed": true,
+      "detail": "actual=99441, expected=99441"
+    },
+    {
+      "category": "kpi_benchmark",
+      "test": "exec_delivered_orders",
+      "passed": true,
+      "detail": "actual=96478, expected=96478"
+    },
+    {
+      "category": "kpi_benchmark",
+      "test": "exec_canceled_orders",
+      "passed": true,
+      "detail": "actual=625, expected=625"
+    },
+    {
+      "category": "kpi_benchmark",
+      "test": "exec_unavailable_orders",
+      "passed": true,
+      "detail": "actual=609, expected=609"
+    },
+    {
+      "category": "kpi_benchmark",
+      "test": "exec_total_unique_customers",
+      "passed": true,
+      "detail": "actual=96096, expected=96096"
+    },
+    {
+      "category": "kpi_benchmark",
+      "test": "exec_delivered_unique_customers",
+      "passed": true,
+      "detail": "actual=93358, expected=93358"
+    },
+    {
+      "category": "kpi_benchmark",
+      "test": "exec_delivered_merchandise_gmv_brl",
+      "passed": true,
+      "detail": "actual=13221498.11, expected=13221498.11"
+    },
+    {
+      "category": "kpi_benchmark",
+      "test": "exec_delivered_freight_brl",
+      "passed": true,
+      "detail": "actual=2198275.64, expected=2198275.64"
+    },
+    {
+      "category": "kpi_benchmark",
+      "test": "exec_delivered_gross_order_value_brl",
+      "passed": true,
+      "detail": "actual=15419773.75, expected=15419773.75"
+    },
+    {
+      "category": "kpi_benchmark",
+      "test": "exec_delivered_recorded_payments_brl",
+      "passed": true,
+      "detail": "actual=15422461.77, expected=15422461.77"
+    },
+    {
+      "category": "kpi_benchmark",
+      "test": "exec_all_orders_merchandise_brl",
+      "passed": true,
+      "detail": "actual=13591643.70, expected=13591643.70"
+    },
+    {
+      "category": "kpi_benchmark",
+      "test": "exec_all_orders_freight_brl",
+      "passed": true,
+      "detail": "actual=2251909.54, expected=2251909.54"
+    },
+    {
+      "category": "kpi_benchmark",
+      "test": "exec_all_orders_recorded_payments_brl",
+      "passed": true,
+      "detail": "actual=16008872.12, expected=16008872.12"
+    },
+    {
+      "category": "kpi_benchmark",
+      "test": "exec_delivered_aov_gmv_brl",
+      "passed": true,
+      "detail": "actual=137.04, expected=137.04"
+    },
+    {
+      "category": "kpi_benchmark",
+      "test": "exec_delivered_repeat_customers",
+      "passed": true,
+      "detail": "actual=2801, expected=2801"
+    },
+    {
+      "category": "kpi_benchmark",
+      "test": "exec_delivered_repeat_purchase_rate_pct",
+      "passed": true,
+      "detail": "actual=3.00, expected=3.00"
+    },
+    {
+      "category": "kpi_benchmark",
+      "test": "exec_sla_eligible_orders",
+      "passed": true,
+      "detail": "actual=96470, expected=96470"
+    },
+    {
+      "category": "kpi_benchmark",
+      "test": "exec_late_delivered_orders",
+      "passed": true,
+      "detail": "actual=6534, expected=6534"
+    },
+    {
+      "category": "kpi_benchmark",
+      "test": "exec_late_delivery_rate_pct",
+      "passed": true,
+      "detail": "actual=6.77, expected=6.77"
+    }
+  ]
+}

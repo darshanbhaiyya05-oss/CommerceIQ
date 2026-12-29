@@ -1,0 +1,53 @@
+dataset,column,dtype,non_null,null_count,null_pct,distinct_non_null,is_unique_non_null,min,p01,p05,p25,median,mean,std,p75,p95,p99,max,top_value,top_value_count,top_value_pct
+orders,order_id,str,99441,0,0.0,99441,True,,,,,,,,,,,,e481f51cbdc54678b7cc49136f2d6af7,1.0,0.0
+orders,customer_id,str,99441,0,0.0,99441,True,,,,,,,,,,,,9ef432eb6251297304e76186b10a928d,1.0,0.0
+orders,order_status,str,99441,0,0.0,8,False,,,,,,,,,,,,delivered,96478.0,97.02
+orders,order_purchase_timestamp,datetime64[us],99441,0,0.0,98875,False,2016-09-04 21:15:19,,,,,,,,,,2018-10-17 17:30:18,,,
+orders,order_approved_at,datetime64[us],99281,160,0.1609,90733,False,2016-09-15 12:16:38,,,,,,,,,,2018-09-03 17:40:06,,,
+orders,order_delivered_carrier_date,datetime64[us],97658,1783,1.793,81018,False,2016-10-08 10:34:01,,,,,,,,,,2018-09-11 19:48:28,,,
+orders,order_delivered_customer_date,datetime64[us],96476,2965,2.9817,95664,False,2016-10-11 13:46:32,,,,,,,,,,2018-10-17 13:22:46,,,
+orders,order_estimated_delivery_date,datetime64[us],99441,0,0.0,459,False,2016-09-30 00:00:00,,,,,,,,,,2018-11-12 00:00:00,,,
+customers,customer_id,str,99441,0,0.0,99441,True,,,,,,,,,,,,06b8999e2fba1a1fbc88172c00ba8bc7,1.0,0.0
+customers,customer_unique_id,str,99441,0,0.0,96096,False,,,,,,,,,,,,8d50f5eadf50201ccdcedfb9e2ac8455,17.0,0.02
+customers,customer_zip_code_prefix,str,99441,0,0.0,14994,False,,,,,,,,,,,,22790,142.0,0.14
+customers,customer_city,str,99441,0,0.0,4119,False,,,,,,,,,,,,sao paulo,15540.0,15.63
+customers,customer_state,str,99441,0,0.0,27,False,,,,,,,,,,,,SP,41746.0,41.98
+order_items,order_id,str,112650,0,0.0,98666,False,,,,,,,,,,,,8272b63d03f5f79c56e9e4120aec44ef,21.0,0.02
+order_items,order_item_id,int64,112650,0,0.0,21,False,1.0,1.0,1.0,1.0,1.0,1.1978,0.7051,1.0,2.0,4.0,21.0,,,
+order_items,product_id,str,112650,0,0.0,32951,False,,,,,,,,,,,,aca2eb7d00ea1a7b8ebd4e68314663af,527.0,0.47
+order_items,seller_id,str,112650,0,0.0,3095,False,,,,,,,,,,,,6560211a19b47992c3666cc44a7e94c0,2033.0,1.8
+order_items,shipping_limit_date,datetime64[us],112650,0,0.0,93318,False,2016-09-19 00:15:34,,,,,,,,,,2020-04-09 22:35:08,,,
+order_items,price,float64,112650,0,0.0,5968,False,0.85,9.99,17.0,39.9,74.99,120.6537,183.6339,134.9,349.9,890.0,6735.0,,,
+order_items,freight_value,float64,112650,0,0.0,6999,False,0.0,4.4198,7.78,13.08,16.26,19.9903,15.8064,21.15,45.12,84.52,409.68,,,
+payments,order_id,str,103886,0,0.0,99440,False,,,,,,,,,,,,fa65dad1b0e818e3ccc5cb0e39231352,29.0,0.03
+payments,payment_sequential,int64,103886,0,0.0,29,False,1.0,1.0,1.0,1.0,1.0,1.0927,0.7066,1.0,1.0,3.0,29.0,,,
+payments,payment_type,str,103886,0,0.0,5,False,,,,,,,,,,,,credit_card,76795.0,73.92
+payments,payment_installments,int64,103886,0,0.0,24,False,0.0,1.0,1.0,1.0,1.0,2.8533,2.6871,4.0,10.0,10.0,24.0,,,
+payments,payment_value,float64,103886,0,0.0,29077,False,0.0,6.69,26.1125,56.79,100.0,154.1004,217.4941,171.8375,437.635,1039.9165,13664.08,,,
+reviews,review_id,str,99224,0,0.0,98410,False,,,,,,,,,,,,c444278834184f72b1484dfe47de7f97,3.0,0.0
+reviews,order_id,str,99224,0,0.0,98673,False,,,,,,,,,,,,c88b1d1b157a9999ce368f218a407141,3.0,0.0
+reviews,review_score,int64,99224,0,0.0,5,False,1.0,1.0,1.0,4.0,5.0,4.0864,1.3476,5.0,5.0,5.0,5.0,,,
+reviews,review_comment_title,str,11568,87656,88.3415,4527,False,,,,,,,,,,,,Recomendo,423.0,0.43
+reviews,review_comment_message,str,40977,58247,58.7025,36159,False,,,,,,,,,,,,Muito bom,230.0,0.23
+reviews,review_creation_date,datetime64[us],99224,0,0.0,636,False,2016-10-02 00:00:00,,,,,,,,,,2018-08-31 00:00:00,,,
+reviews,review_answer_timestamp,datetime64[us],99224,0,0.0,98248,False,2016-10-07 18:32:28,,,,,,,,,,2018-10-29 12:27:35,,,
+products,product_id,str,32951,0,0.0,32951,True,,,,,,,,,,,,1e9e8ef04dbcff4541ed26657ea517e5,1.0,0.0
+products,product_category_name,str,32341,610,1.8512,73,False,,,,,,,,,,,,cama_mesa_banho,3029.0,9.19
+products,product_name_lenght,float64,32341,610,1.8512,66,False,5.0,20.0,29.0,42.0,51.0,48.4769,10.2457,57.0,60.0,63.0,76.0,,,
+products,product_description_lenght,float64,32341,610,1.8512,2960,False,4.0,84.0,150.0,339.0,595.0,771.4953,635.1152,972.0,2063.0,3286.2,3992.0,,,
+products,product_photos_qty,float64,32341,610,1.8512,19,False,1.0,1.0,1.0,1.0,1.0,2.189,1.7368,3.0,6.0,8.0,20.0,,,
+products,product_weight_g,float64,32949,2,0.0061,2204,False,0.0,60.0,105.0,300.0,700.0,2276.4725,4282.0387,1900.0,10850.0,22538.0,40425.0,,,
+products,product_length_cm,float64,32949,2,0.0061,99,False,7.0,16.0,16.0,18.0,25.0,30.8151,16.9145,38.0,65.0,100.0,105.0,,,
+products,product_height_cm,float64,32949,2,0.0061,102,False,2.0,2.0,3.0,8.0,13.0,16.9377,13.6376,21.0,44.0,69.0,105.0,,,
+products,product_width_cm,float64,32949,2,0.0061,95,False,6.0,11.0,11.0,15.0,20.0,23.1967,12.079,30.0,47.0,63.0,118.0,,,
+sellers,seller_id,str,3095,0,0.0,3095,True,,,,,,,,,,,,3442f8959a84dea7ee197c632cb2df15,1.0,0.03
+sellers,seller_zip_code_prefix,str,3095,0,0.0,2246,False,,,,,,,,,,,,14940,49.0,1.58
+sellers,seller_city,str,3095,0,0.0,611,False,,,,,,,,,,,,sao paulo,694.0,22.42
+sellers,seller_state,str,3095,0,0.0,23,False,,,,,,,,,,,,SP,1849.0,59.74
+geolocation,geolocation_zip_code_prefix,str,1000163,0,0.0,19015,False,,,,,,,,,,,,24220,1146.0,0.11
+geolocation,geolocation_lat,float64,1000163,0,0.0,717360,False,-36.6054,-30.1045,-28.9757,-23.6035,-22.9194,-21.1762,5.7159,-19.9796,-7.6739,-2.501,45.0659,,,
+geolocation,geolocation_lng,float64,1000163,0,0.0,717613,False,-101.4668,-57.6507,-53.2203,-48.5732,-46.6379,-46.3905,4.2697,-43.7677,-38.5044,-34.9386,121.1054,,,
+geolocation,geolocation_city,str,1000163,0,0.0,8011,False,,,,,,,,,,,,sao paulo,135800.0,13.58
+geolocation,geolocation_state,str,1000163,0,0.0,27,False,,,,,,,,,,,,SP,404268.0,40.42
+translation,product_category_name,str,71,0,0.0,71,True,,,,,,,,,,,,beleza_saude,1.0,1.41
+translation,product_category_name_english,str,71,0,0.0,71,True,,,,,,,,,,,,health_beauty,1.0,1.41

@@ -1,0 +1,13 @@
+run_id,stage,task_name,start_time_utc,end_time_utc,duration_seconds,source,target,extracted_rows,loaded_rows,rejected_rows,status,error_details
+run_20261228T114655Z_32ecf3,precheck,verify_manifests_and_extract_schema,2026-12-28T11:46:55.349+00:00,2026-12-28T11:46:56.353+00:00,1.0039,docs/*MANIFEST.csv + data/processed/staging/*,local_memory,10,0,0,SUCCESS,
+run_20261228T114655Z_32ecf3,idempotency_check,equiv_orders,2026-12-28T11:47:05.055+00:00,2026-12-28T11:47:08.944+00:00,3.889,data\processed\staging\orders_clean.csv,staging.orders,99441,0,0,EQUIVALENT,
+run_20261228T114655Z_32ecf3,idempotency_check,equiv_customers,2026-12-28T11:47:08.944+00:00,2026-12-28T11:47:11.194+00:00,2.2505,data\processed\staging\customers_clean.csv,staging.customers,99441,0,0,EQUIVALENT,
+run_20261228T114655Z_32ecf3,idempotency_check,equiv_order_items,2026-12-28T11:47:11.194+00:00,2026-12-28T11:47:14.204+00:00,3.0092,data\processed\staging\order_items_clean.csv,staging.order_items,112650,0,0,EQUIVALENT,
+run_20261228T114655Z_32ecf3,idempotency_check,equiv_payments,2026-12-28T11:47:14.204+00:00,2026-12-28T11:47:15.362+00:00,1.158,data\processed\staging\payments_clean.csv,staging.payments,103886,0,0,EQUIVALENT,
+run_20261228T114655Z_32ecf3,idempotency_check,equiv_reviews,2026-12-28T11:47:15.362+00:00,2026-12-28T11:47:19.816+00:00,4.4545,data\processed\staging\reviews_clean.csv,staging.reviews,99224,0,0,EQUIVALENT,
+run_20261228T114655Z_32ecf3,idempotency_check,equiv_products,2026-12-28T11:47:19.816+00:00,2026-12-28T11:47:20.297+00:00,0.4811,data\processed\staging\products_clean.csv,staging.products,32951,0,0,EQUIVALENT,
+run_20261228T114655Z_32ecf3,idempotency_check,equiv_sellers,2026-12-28T11:47:20.297+00:00,2026-12-28T11:47:20.326+00:00,0.029,data\processed\staging\sellers_clean.csv,staging.sellers,3095,0,0,EQUIVALENT,
+run_20261228T114655Z_32ecf3,idempotency_check,equiv_translation,2026-12-28T11:47:20.326+00:00,2026-12-28T11:47:20.334+00:00,0.0076,data\processed\staging\category_translation_clean.csv,staging.category_translation,74,0,0,EQUIVALENT,
+run_20261228T114655Z_32ecf3,idempotency_check,equiv_geolocation,2026-12-28T11:47:20.334+00:00,2026-12-28T11:47:33.195+00:00,12.8612,data\processed\staging\geolocation_clean.csv,staging.geolocation,738332,0,0,EQUIVALENT,
+run_20261228T114655Z_32ecf3,idempotency_check,equiv_geography_lookup,2026-12-28T11:47:33.195+00:00,2026-12-28T11:47:33.420+00:00,0.2246,data\processed\staging\geography_lookup.csv,staging.geography_lookup,19177,0,0,EQUIVALENT,
+run_20261228T114655Z_32ecf3,validation,idempotent_warehouse_validation,2026-12-28T11:47:33.420+00:00,2026-12-28T11:47:39.524+00:00,6.1042,commerceiq.staging + dw,validation_suite,38,38,0,SUCCESS,

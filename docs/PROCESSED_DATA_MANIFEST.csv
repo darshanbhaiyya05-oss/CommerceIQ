@@ -1,0 +1,11 @@
+dataset,file_name,file_size_bytes,row_count,column_count,grain,sha256_checksum
+orders,orders_clean.csv,27663296,99441,27,1 row per order_id,164c077135434c8b0a7385233f840790936761c48b7192cc94a4002dd4168aab
+customers,customers_clean.csv,14142192,99441,14,1 row per order-specific customer_id (preserves customer_unique_id),51960c14e386376d2897cee6058050a7e22ef886adda439cc867aced4c78c4b7
+order_items,order_items_clean.csv,18854850,112650,13,"1 row per (order_id, order_item_id)",2a35eee3fcd90092467f1bc4e8a6fcc163640ebf15c60bd02f6c513830619e83
+payments,payments_clean.csv,8742627,103886,10,"1 row per (order_id, payment_sequential)",51e4201a4f25ee9f96855e46eec8624292b9c189490e1682cec588f2c31748bf
+reviews,reviews_clean.csv,19096799,99224,16,"1 row per (review_id, order_id)",90cb03f0ecd77841279c8876d120777a9a8f286a66b261190cb43b9af0b2326e
+products,products_clean.csv,4669360,32951,16,1 row per product_id,9a1db02cb29bc9e3c171563402b61796b069bbf1ccba84649a620abe2f396c78
+sellers,sellers_clean.csv,274173,3095,9,1 row per seller_id,0289050a6f55db56d2f5cd7ad1dbbfa5588274fd3160f991fff6489e2acee812
+translation,category_translation_clean.csv,3342,74,3,1 row per product_category_name (official + manual + unknown),f1d9afd237f00e87b79e75f4f972038a4aa88889bacd9d7b2e41e496898421b1
+geolocation,geolocation_clean.csv,63021538,738332,9,1 row per exact-deduplicated coordinate observation,dfe52f865800ad6b3a9aa31d688597706da0ac4c2dacaa91c7980766fceb1ce4
+geography_lookup,geography_lookup.csv,1766779,19177,13,1 row per unique 5-char zip_code_prefix (geo + fallback union),163d1c0b5a1d1f65924cb97b94cbdd9eb7ee57b26abfdffa65a28acc118c38da

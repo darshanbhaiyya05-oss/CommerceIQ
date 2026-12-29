@@ -1,0 +1,966 @@
+{
+  "raw_dir": "data\\raw",
+  "actual_files": [
+    "olist_customers_dataset.csv",
+    "olist_geolocation_dataset.csv",
+    "olist_order_items_dataset.csv",
+    "olist_order_payments_dataset.csv",
+    "olist_order_reviews_dataset.csv",
+    "olist_orders_dataset.csv",
+    "olist_products_dataset.csv",
+    "olist_sellers_dataset.csv",
+    "product_category_name_translation.csv"
+  ],
+  "missing_files": [],
+  "unexpected_files": [],
+  "manifest_path": "docs\\DATASET_MANIFEST.csv",
+  "manifest_overwritten": false,
+  "all_files_verified": true,
+  "baseline_comparison": {
+    "baseline_exists": true,
+    "baseline_manifest": "docs\\DATASET_MANIFEST.csv",
+    "files_checked": 9,
+    "all_matched": true,
+    "mismatches": [],
+    "comparisons": [
+      {
+        "file_name": "olist_orders_dataset.csv",
+        "matched": true,
+        "diffs": [],
+        "baseline_sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+        "current_sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf"
+      },
+      {
+        "file_name": "olist_customers_dataset.csv",
+        "matched": true,
+        "diffs": [],
+        "baseline_sha256": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+        "current_sha256": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2"
+      },
+      {
+        "file_name": "olist_order_items_dataset.csv",
+        "matched": true,
+        "diffs": [],
+        "baseline_sha256": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+        "current_sha256": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279"
+      },
+      {
+        "file_name": "olist_order_payments_dataset.csv",
+        "matched": true,
+        "diffs": [],
+        "baseline_sha256": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+        "current_sha256": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0"
+      },
+      {
+        "file_name": "olist_order_reviews_dataset.csv",
+        "matched": true,
+        "diffs": [],
+        "baseline_sha256": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+        "current_sha256": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7"
+      },
+      {
+        "file_name": "olist_products_dataset.csv",
+        "matched": true,
+        "diffs": [],
+        "baseline_sha256": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+        "current_sha256": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc"
+      },
+      {
+        "file_name": "olist_sellers_dataset.csv",
+        "matched": true,
+        "diffs": [],
+        "baseline_sha256": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+        "current_sha256": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e"
+      },
+      {
+        "file_name": "olist_geolocation_dataset.csv",
+        "matched": true,
+        "diffs": [],
+        "baseline_sha256": "b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6",
+        "current_sha256": "b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6"
+      },
+      {
+        "file_name": "product_category_name_translation.csv",
+        "matched": true,
+        "diffs": [],
+        "baseline_sha256": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278",
+        "current_sha256": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278"
+      }
+    ]
+  },
+  "overall_ok": true,
+  "files": {
+    "olist_orders_dataset.csv": {
+      "file_size_bytes": 17654914,
+      "encoding": "utf-8",
+      "utf8_bom": false,
+      "delimiter": ",",
+      "csv_row_count": 99441,
+      "pandas_row_count": 99441,
+      "column_count": 8,
+      "exact_duplicate_rows": 0,
+      "sha256": "8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf",
+      "status": "VERIFIED",
+      "issues": [],
+      "raw_header": [
+        "order_id",
+        "customer_id",
+        "order_status",
+        "order_purchase_timestamp",
+        "order_approved_at",
+        "order_delivered_carrier_date",
+        "order_delivered_customer_date",
+        "order_estimated_delivery_date"
+      ],
+      "columns": [
+        {
+          "column": "order_id",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 99441,
+          "distinct_non_null": 99441,
+          "sample_value": "e481f51cbdc54678b7cc49136f2d6af7"
+        },
+        {
+          "column": "customer_id",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 99441,
+          "distinct_non_null": 99441,
+          "sample_value": "9ef432eb6251297304e76186b10a928d"
+        },
+        {
+          "column": "order_status",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 99441,
+          "distinct_non_null": 8,
+          "sample_value": "delivered"
+        },
+        {
+          "column": "order_purchase_timestamp",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 99441,
+          "distinct_non_null": 98875,
+          "sample_value": "2017-10-02 10:56:33"
+        },
+        {
+          "column": "order_approved_at",
+          "inferred_dtype": "str",
+          "null_count": 160,
+          "non_null_count": 99281,
+          "distinct_non_null": 90733,
+          "sample_value": "2017-10-02 11:07:15"
+        },
+        {
+          "column": "order_delivered_carrier_date",
+          "inferred_dtype": "str",
+          "null_count": 1783,
+          "non_null_count": 97658,
+          "distinct_non_null": 81018,
+          "sample_value": "2017-10-04 19:55:00"
+        },
+        {
+          "column": "order_delivered_customer_date",
+          "inferred_dtype": "str",
+          "null_count": 2965,
+          "non_null_count": 96476,
+          "distinct_non_null": 95664,
+          "sample_value": "2017-10-10 21:25:13"
+        },
+        {
+          "column": "order_estimated_delivery_date",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 99441,
+          "distinct_non_null": 459,
+          "sample_value": "2017-10-18 00:00:00"
+        }
+      ],
+      "key_checks": {
+        "order_id": {
+          "distinct_non_null": 99441,
+          "nulls": 0,
+          "is_unique_non_null": true
+        },
+        "customer_id": {
+          "distinct_non_null": 99441,
+          "nulls": 0,
+          "is_unique_non_null": true
+        }
+      },
+      "composite_key_checks": {},
+      "date_checks": {
+        "order_purchase_timestamp": {
+          "non_null_raw": 99441,
+          "parsed_valid": 99441,
+          "parse_failures": 0,
+          "min": "2016-09-04 21:15:19",
+          "max": "2018-10-17 17:30:18",
+          "years": [
+            2016,
+            2017,
+            2018
+          ]
+        },
+        "order_approved_at": {
+          "non_null_raw": 99281,
+          "parsed_valid": 99281,
+          "parse_failures": 0,
+          "min": "2016-09-15 12:16:38",
+          "max": "2018-09-03 17:40:06",
+          "years": [
+            2016,
+            2017,
+            2018
+          ]
+        },
+        "order_delivered_carrier_date": {
+          "non_null_raw": 97658,
+          "parsed_valid": 97658,
+          "parse_failures": 0,
+          "min": "2016-10-08 10:34:01",
+          "max": "2018-09-11 19:48:28",
+          "years": [
+            2016,
+            2017,
+            2018
+          ]
+        },
+        "order_delivered_customer_date": {
+          "non_null_raw": 96476,
+          "parsed_valid": 96476,
+          "parse_failures": 0,
+          "min": "2016-10-11 13:46:32",
+          "max": "2018-10-17 13:22:46",
+          "years": [
+            2016,
+            2017,
+            2018
+          ]
+        },
+        "order_estimated_delivery_date": {
+          "non_null_raw": 99441,
+          "parsed_valid": 99441,
+          "parse_failures": 0,
+          "min": "2016-09-30 00:00:00",
+          "max": "2018-11-12 00:00:00",
+          "years": [
+            2016,
+            2017,
+            2018
+          ]
+        }
+      }
+    },
+    "olist_customers_dataset.csv": {
+      "file_size_bytes": 9033957,
+      "encoding": "utf-8",
+      "utf8_bom": false,
+      "delimiter": ",",
+      "csv_row_count": 99441,
+      "pandas_row_count": 99441,
+      "column_count": 5,
+      "exact_duplicate_rows": 0,
+      "sha256": "983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2",
+      "status": "VERIFIED",
+      "issues": [],
+      "raw_header": [
+        "customer_id",
+        "customer_unique_id",
+        "customer_zip_code_prefix",
+        "customer_city",
+        "customer_state"
+      ],
+      "columns": [
+        {
+          "column": "customer_id",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 99441,
+          "distinct_non_null": 99441,
+          "sample_value": "06b8999e2fba1a1fbc88172c00ba8bc7"
+        },
+        {
+          "column": "customer_unique_id",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 99441,
+          "distinct_non_null": 96096,
+          "sample_value": "861eff4711a542e4b93843c6dd7febb0"
+        },
+        {
+          "column": "customer_zip_code_prefix",
+          "inferred_dtype": "int64",
+          "null_count": 0,
+          "non_null_count": 99441,
+          "distinct_non_null": 14994,
+          "sample_value": "14409"
+        },
+        {
+          "column": "customer_city",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 99441,
+          "distinct_non_null": 4119,
+          "sample_value": "franca"
+        },
+        {
+          "column": "customer_state",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 99441,
+          "distinct_non_null": 27,
+          "sample_value": "SP"
+        }
+      ],
+      "key_checks": {
+        "customer_id": {
+          "distinct_non_null": 99441,
+          "nulls": 0,
+          "is_unique_non_null": true
+        },
+        "customer_unique_id": {
+          "distinct_non_null": 96096,
+          "nulls": 0,
+          "is_unique_non_null": false
+        },
+        "customer_zip_code_prefix": {
+          "distinct_non_null": 14994,
+          "nulls": 0,
+          "is_unique_non_null": false
+        }
+      },
+      "composite_key_checks": {},
+      "date_checks": {}
+    },
+    "olist_order_items_dataset.csv": {
+      "file_size_bytes": 15438671,
+      "encoding": "utf-8",
+      "utf8_bom": false,
+      "delimiter": ",",
+      "csv_row_count": 112650,
+      "pandas_row_count": 112650,
+      "column_count": 7,
+      "exact_duplicate_rows": 0,
+      "sha256": "0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279",
+      "status": "VERIFIED",
+      "issues": [],
+      "raw_header": [
+        "order_id",
+        "order_item_id",
+        "product_id",
+        "seller_id",
+        "shipping_limit_date",
+        "price",
+        "freight_value"
+      ],
+      "columns": [
+        {
+          "column": "order_id",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 112650,
+          "distinct_non_null": 98666,
+          "sample_value": "00010242fe8c5a6d1ba2dd792cb16214"
+        },
+        {
+          "column": "order_item_id",
+          "inferred_dtype": "int64",
+          "null_count": 0,
+          "non_null_count": 112650,
+          "distinct_non_null": 21,
+          "sample_value": "1"
+        },
+        {
+          "column": "product_id",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 112650,
+          "distinct_non_null": 32951,
+          "sample_value": "4244733e06e7ecb4970a6e2683c13e61"
+        },
+        {
+          "column": "seller_id",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 112650,
+          "distinct_non_null": 3095,
+          "sample_value": "48436dade18ac8b2bce089ec2a041202"
+        },
+        {
+          "column": "shipping_limit_date",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 112650,
+          "distinct_non_null": 93318,
+          "sample_value": "2017-09-19 09:45:35"
+        },
+        {
+          "column": "price",
+          "inferred_dtype": "float64",
+          "null_count": 0,
+          "non_null_count": 112650,
+          "distinct_non_null": 5968,
+          "sample_value": "58.9"
+        },
+        {
+          "column": "freight_value",
+          "inferred_dtype": "float64",
+          "null_count": 0,
+          "non_null_count": 112650,
+          "distinct_non_null": 6999,
+          "sample_value": "13.29"
+        }
+      ],
+      "key_checks": {
+        "order_id": {
+          "distinct_non_null": 98666,
+          "nulls": 0,
+          "is_unique_non_null": false
+        },
+        "order_item_id": {
+          "distinct_non_null": 21,
+          "nulls": 0,
+          "is_unique_non_null": false
+        },
+        "product_id": {
+          "distinct_non_null": 32951,
+          "nulls": 0,
+          "is_unique_non_null": false
+        },
+        "seller_id": {
+          "distinct_non_null": 3095,
+          "nulls": 0,
+          "is_unique_non_null": false
+        }
+      },
+      "composite_key_checks": {
+        "order_id+order_item_id": {
+          "duplicate_rows_on_key": 0,
+          "is_unique": true
+        }
+      },
+      "date_checks": {
+        "shipping_limit_date": {
+          "non_null_raw": 112650,
+          "parsed_valid": 112650,
+          "parse_failures": 0,
+          "min": "2016-09-19 00:15:34",
+          "max": "2020-04-09 22:35:08",
+          "years": [
+            2016,
+            2017,
+            2018,
+            2020
+          ]
+        }
+      }
+    },
+    "olist_order_payments_dataset.csv": {
+      "file_size_bytes": 5777138,
+      "encoding": "utf-8",
+      "utf8_bom": false,
+      "delimiter": ",",
+      "csv_row_count": 103886,
+      "pandas_row_count": 103886,
+      "column_count": 5,
+      "exact_duplicate_rows": 0,
+      "sha256": "4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0",
+      "status": "VERIFIED",
+      "issues": [],
+      "raw_header": [
+        "order_id",
+        "payment_sequential",
+        "payment_type",
+        "payment_installments",
+        "payment_value"
+      ],
+      "columns": [
+        {
+          "column": "order_id",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 103886,
+          "distinct_non_null": 99440,
+          "sample_value": "b81ef226f3fe1789b1e8b2acac839d17"
+        },
+        {
+          "column": "payment_sequential",
+          "inferred_dtype": "int64",
+          "null_count": 0,
+          "non_null_count": 103886,
+          "distinct_non_null": 29,
+          "sample_value": "1"
+        },
+        {
+          "column": "payment_type",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 103886,
+          "distinct_non_null": 5,
+          "sample_value": "credit_card"
+        },
+        {
+          "column": "payment_installments",
+          "inferred_dtype": "int64",
+          "null_count": 0,
+          "non_null_count": 103886,
+          "distinct_non_null": 24,
+          "sample_value": "8"
+        },
+        {
+          "column": "payment_value",
+          "inferred_dtype": "float64",
+          "null_count": 0,
+          "non_null_count": 103886,
+          "distinct_non_null": 29077,
+          "sample_value": "99.33"
+        }
+      ],
+      "key_checks": {
+        "order_id": {
+          "distinct_non_null": 99440,
+          "nulls": 0,
+          "is_unique_non_null": false
+        },
+        "payment_sequential": {
+          "distinct_non_null": 29,
+          "nulls": 0,
+          "is_unique_non_null": false
+        }
+      },
+      "composite_key_checks": {
+        "order_id+payment_sequential": {
+          "duplicate_rows_on_key": 0,
+          "is_unique": true
+        }
+      },
+      "date_checks": {}
+    },
+    "olist_order_reviews_dataset.csv": {
+      "file_size_bytes": 14451670,
+      "encoding": "utf-8",
+      "utf8_bom": false,
+      "delimiter": ",",
+      "csv_row_count": 99224,
+      "pandas_row_count": 99224,
+      "column_count": 7,
+      "exact_duplicate_rows": 0,
+      "sha256": "012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7",
+      "status": "VERIFIED",
+      "issues": [],
+      "raw_header": [
+        "review_id",
+        "order_id",
+        "review_score",
+        "review_comment_title",
+        "review_comment_message",
+        "review_creation_date",
+        "review_answer_timestamp"
+      ],
+      "columns": [
+        {
+          "column": "review_id",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 99224,
+          "distinct_non_null": 98410,
+          "sample_value": "7bc2406110b926393aa56f80a40eba40"
+        },
+        {
+          "column": "order_id",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 99224,
+          "distinct_non_null": 98673,
+          "sample_value": "73fc7af87114b39712e6da79b0a377eb"
+        },
+        {
+          "column": "review_score",
+          "inferred_dtype": "int64",
+          "null_count": 0,
+          "non_null_count": 99224,
+          "distinct_non_null": 5,
+          "sample_value": "4"
+        },
+        {
+          "column": "review_comment_title",
+          "inferred_dtype": "str",
+          "null_count": 87656,
+          "non_null_count": 11568,
+          "distinct_non_null": 4527,
+          "sample_value": "recomendo"
+        },
+        {
+          "column": "review_comment_message",
+          "inferred_dtype": "str",
+          "null_count": 58247,
+          "non_null_count": 40977,
+          "distinct_non_null": 36159,
+          "sample_value": "Recebi bem antes do prazo estipulado."
+        },
+        {
+          "column": "review_creation_date",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 99224,
+          "distinct_non_null": 636,
+          "sample_value": "2018-01-18 00:00:00"
+        },
+        {
+          "column": "review_answer_timestamp",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 99224,
+          "distinct_non_null": 98248,
+          "sample_value": "2018-01-18 21:46:59"
+        }
+      ],
+      "key_checks": {
+        "review_id": {
+          "distinct_non_null": 98410,
+          "nulls": 0,
+          "is_unique_non_null": false
+        },
+        "order_id": {
+          "distinct_non_null": 98673,
+          "nulls": 0,
+          "is_unique_non_null": false
+        }
+      },
+      "composite_key_checks": {
+        "review_id+order_id": {
+          "duplicate_rows_on_key": 0,
+          "is_unique": true
+        }
+      },
+      "date_checks": {
+        "review_creation_date": {
+          "non_null_raw": 99224,
+          "parsed_valid": 99224,
+          "parse_failures": 0,
+          "min": "2016-10-02 00:00:00",
+          "max": "2018-08-31 00:00:00",
+          "years": [
+            2016,
+            2017,
+            2018
+          ]
+        },
+        "review_answer_timestamp": {
+          "non_null_raw": 99224,
+          "parsed_valid": 99224,
+          "parse_failures": 0,
+          "min": "2016-10-07 18:32:28",
+          "max": "2018-10-29 12:27:35",
+          "years": [
+            2016,
+            2017,
+            2018
+          ]
+        }
+      }
+    },
+    "olist_products_dataset.csv": {
+      "file_size_bytes": 2379446,
+      "encoding": "utf-8",
+      "utf8_bom": false,
+      "delimiter": ",",
+      "csv_row_count": 32951,
+      "pandas_row_count": 32951,
+      "column_count": 9,
+      "exact_duplicate_rows": 0,
+      "sha256": "3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc",
+      "status": "VERIFIED",
+      "issues": [],
+      "raw_header": [
+        "product_id",
+        "product_category_name",
+        "product_name_lenght",
+        "product_description_lenght",
+        "product_photos_qty",
+        "product_weight_g",
+        "product_length_cm",
+        "product_height_cm",
+        "product_width_cm"
+      ],
+      "columns": [
+        {
+          "column": "product_id",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 32951,
+          "distinct_non_null": 32951,
+          "sample_value": "1e9e8ef04dbcff4541ed26657ea517e5"
+        },
+        {
+          "column": "product_category_name",
+          "inferred_dtype": "str",
+          "null_count": 610,
+          "non_null_count": 32341,
+          "distinct_non_null": 73,
+          "sample_value": "perfumaria"
+        },
+        {
+          "column": "product_name_lenght",
+          "inferred_dtype": "float64",
+          "null_count": 610,
+          "non_null_count": 32341,
+          "distinct_non_null": 66,
+          "sample_value": "40.0"
+        },
+        {
+          "column": "product_description_lenght",
+          "inferred_dtype": "float64",
+          "null_count": 610,
+          "non_null_count": 32341,
+          "distinct_non_null": 2960,
+          "sample_value": "287.0"
+        },
+        {
+          "column": "product_photos_qty",
+          "inferred_dtype": "float64",
+          "null_count": 610,
+          "non_null_count": 32341,
+          "distinct_non_null": 19,
+          "sample_value": "1.0"
+        },
+        {
+          "column": "product_weight_g",
+          "inferred_dtype": "float64",
+          "null_count": 2,
+          "non_null_count": 32949,
+          "distinct_non_null": 2204,
+          "sample_value": "225.0"
+        },
+        {
+          "column": "product_length_cm",
+          "inferred_dtype": "float64",
+          "null_count": 2,
+          "non_null_count": 32949,
+          "distinct_non_null": 99,
+          "sample_value": "16.0"
+        },
+        {
+          "column": "product_height_cm",
+          "inferred_dtype": "float64",
+          "null_count": 2,
+          "non_null_count": 32949,
+          "distinct_non_null": 102,
+          "sample_value": "10.0"
+        },
+        {
+          "column": "product_width_cm",
+          "inferred_dtype": "float64",
+          "null_count": 2,
+          "non_null_count": 32949,
+          "distinct_non_null": 95,
+          "sample_value": "14.0"
+        }
+      ],
+      "key_checks": {
+        "product_id": {
+          "distinct_non_null": 32951,
+          "nulls": 0,
+          "is_unique_non_null": true
+        },
+        "product_category_name": {
+          "distinct_non_null": 73,
+          "nulls": 610,
+          "is_unique_non_null": false
+        }
+      },
+      "composite_key_checks": {},
+      "date_checks": {}
+    },
+    "olist_sellers_dataset.csv": {
+      "file_size_bytes": 174703,
+      "encoding": "utf-8",
+      "utf8_bom": false,
+      "delimiter": ",",
+      "csv_row_count": 3095,
+      "pandas_row_count": 3095,
+      "column_count": 4,
+      "exact_duplicate_rows": 0,
+      "sha256": "1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e",
+      "status": "VERIFIED",
+      "issues": [],
+      "raw_header": [
+        "seller_id",
+        "seller_zip_code_prefix",
+        "seller_city",
+        "seller_state"
+      ],
+      "columns": [
+        {
+          "column": "seller_id",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 3095,
+          "distinct_non_null": 3095,
+          "sample_value": "3442f8959a84dea7ee197c632cb2df15"
+        },
+        {
+          "column": "seller_zip_code_prefix",
+          "inferred_dtype": "int64",
+          "null_count": 0,
+          "non_null_count": 3095,
+          "distinct_non_null": 2246,
+          "sample_value": "13023"
+        },
+        {
+          "column": "seller_city",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 3095,
+          "distinct_non_null": 611,
+          "sample_value": "campinas"
+        },
+        {
+          "column": "seller_state",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 3095,
+          "distinct_non_null": 23,
+          "sample_value": "SP"
+        }
+      ],
+      "key_checks": {
+        "seller_id": {
+          "distinct_non_null": 3095,
+          "nulls": 0,
+          "is_unique_non_null": true
+        },
+        "seller_zip_code_prefix": {
+          "distinct_non_null": 2246,
+          "nulls": 0,
+          "is_unique_non_null": false
+        }
+      },
+      "composite_key_checks": {},
+      "date_checks": {}
+    },
+    "olist_geolocation_dataset.csv": {
+      "file_size_bytes": 61273883,
+      "encoding": "utf-8",
+      "utf8_bom": false,
+      "delimiter": ",",
+      "csv_row_count": 1000163,
+      "pandas_row_count": 1000163,
+      "column_count": 5,
+      "exact_duplicate_rows": 261831,
+      "sha256": "b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6",
+      "status": "VERIFIED",
+      "issues": [],
+      "raw_header": [
+        "geolocation_zip_code_prefix",
+        "geolocation_lat",
+        "geolocation_lng",
+        "geolocation_city",
+        "geolocation_state"
+      ],
+      "columns": [
+        {
+          "column": "geolocation_zip_code_prefix",
+          "inferred_dtype": "int64",
+          "null_count": 0,
+          "non_null_count": 1000163,
+          "distinct_non_null": 19015,
+          "sample_value": "1037"
+        },
+        {
+          "column": "geolocation_lat",
+          "inferred_dtype": "float64",
+          "null_count": 0,
+          "non_null_count": 1000163,
+          "distinct_non_null": 717360,
+          "sample_value": "-23.54562128115268"
+        },
+        {
+          "column": "geolocation_lng",
+          "inferred_dtype": "float64",
+          "null_count": 0,
+          "non_null_count": 1000163,
+          "distinct_non_null": 717613,
+          "sample_value": "-46.63929204800168"
+        },
+        {
+          "column": "geolocation_city",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 1000163,
+          "distinct_non_null": 8011,
+          "sample_value": "sao paulo"
+        },
+        {
+          "column": "geolocation_state",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 1000163,
+          "distinct_non_null": 27,
+          "sample_value": "SP"
+        }
+      ],
+      "key_checks": {
+        "geolocation_zip_code_prefix": {
+          "distinct_non_null": 19015,
+          "nulls": 0,
+          "is_unique_non_null": false
+        }
+      },
+      "composite_key_checks": {},
+      "date_checks": {}
+    },
+    "product_category_name_translation.csv": {
+      "file_size_bytes": 2613,
+      "encoding": "utf-8-sig",
+      "utf8_bom": true,
+      "delimiter": ",",
+      "csv_row_count": 71,
+      "pandas_row_count": 71,
+      "column_count": 2,
+      "exact_duplicate_rows": 0,
+      "sha256": "a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278",
+      "status": "VERIFIED",
+      "issues": [],
+      "raw_header": [
+        "product_category_name",
+        "product_category_name_english"
+      ],
+      "columns": [
+        {
+          "column": "product_category_name",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 71,
+          "distinct_non_null": 71,
+          "sample_value": "beleza_saude"
+        },
+        {
+          "column": "product_category_name_english",
+          "inferred_dtype": "str",
+          "null_count": 0,
+          "non_null_count": 71,
+          "distinct_non_null": 71,
+          "sample_value": "health_beauty"
+        }
+      ],
+      "key_checks": {
+        "product_category_name": {
+          "distinct_non_null": 71,
+          "nulls": 0,
+          "is_unique_non_null": true
+        },
+        "product_category_name_english": {
+          "distinct_non_null": 71,
+          "nulls": 0,
+          "is_unique_non_null": true
+        }
+      },
+      "composite_key_checks": {},
+      "date_checks": {}
+    }
+  }
+}

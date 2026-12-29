@@ -1,0 +1,6 @@
+metric,true_single_grain_value,naive_joined_value,inflation_amount,inflation_pct
+Row Count,99441.0,119143.0,19702.0,19.81
+Merchandise Price (BRL),13591643.7,14273699.65,682055.95,5.02
+Freight Value (BRL),2251909.54,2370031.65,118122.11,5.25
+Recorded Payment Value (BRL),16008872.12,20579664.01,4570791.89,28.55
+Distinct order_id,99441.0,99441.0,0.0,0.0

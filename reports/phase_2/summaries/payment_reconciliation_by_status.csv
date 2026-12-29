@@ -1,0 +1,9 @@
+order_status,total_orders,missing_items,missing_payments,exact_match,rounding_diff,diff_gt_005,diff_gt_100,diff_gt_1000,sum_gross_brl,sum_payment_brl
+approved,2,0,0,2,0,0,0,0,241.08,241.08
+canceled,625,164,0,459,0,2,2,1,105885.72,143255.6
+created,5,5,0,0,0,0,0,0,0.0,688.1
+delivered,96478,0,1,96102,119,256,246,97,15419773.75,15422461.77
+invoiced,314,2,0,311,1,0,0,0,68988.75,69137.99
+processing,301,0,0,301,0,0,0,0,69394.11,69394.11
+shipped,1107,1,0,1103,1,2,1,0,177129.34,177213.96
+unavailable,609,603,0,6,0,0,0,0,2140.49,126479.51
